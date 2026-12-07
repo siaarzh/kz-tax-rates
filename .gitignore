@@ -62,3 +62,5 @@ docs/BUSINESS.md
 # starts a session on this machine. Internal infrastructure, not part of the
 # dataset or its pipeline.
 scripts/trigger_reconcile.py
+# Its tests import it, so they would fail on a clone that does not have it.
+tests/test_trigger_reconcile*.py
