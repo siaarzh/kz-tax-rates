@@ -1176,10 +1176,10 @@
     },
     {
       "document_id": "G26NL00288M",
-      "outcome": "escalated",
+      "outcome": "agree",
       "model_rate": 0.025,
-      "parser_rate": null,
-      "reason": "parser has no confirmed rate for G26NL00288M; model read 0.025"
+      "parser_rate": 0.025,
+      "reason": "model agrees with the parser: 0.025"
     },
     {
       "document_id": "G26NT00281M",
@@ -1203,5 +1203,5 @@
       "reason": "model agrees with the parser: 0.03"
     }
   ],
-  "parser_rates_fingerprint": "c146e1eef05ed876e8c335abe4438400c0aa2228a009007db73abec1194a835a"
+  "parser_rates_fingerprint": "a653ba86135667c1b5d4ad066a6c0d60ea58548277ea0db8c8653d6f98d09c82"
 }

@@ -41,6 +41,27 @@ MAPPED_OUTCOME = "mapped"
 # string's clothes, so it is refused here rather than written.
 NULL_LIKE = {"none", "null", "nan", ""}
 
+# The most decimal places a published fraction may carry: 0.0001 is a
+# hundredth of a percent, finer than any decision states.
+FRACTION_PLACES = 4
+
+
+def fraction_text(rate: float) -> str:
+    """A fraction as written into rates.csv: at least two places, more only when needed.
+
+    This was `f"{rate:.2f}"` until 2026-12-12, which is right for every whole
+    percent and silently wrong for anything finer: Карабалыкский район's 0.025
+    (G26NL00288M) would have been published as 0.03, a rate no decision set.
+    A rate that cannot be written exactly in FRACTION_PLACES places is refused,
+    never rounded.
+    """
+    text = f"{rate:.{FRACTION_PLACES}f}".rstrip("0")
+    whole, _, places = text.partition(".")
+    text = f"{whole}.{places:0<2}"
+    if float(text) != rate:
+        raise SystemExit(f"rate {rate!r} does not fit {FRACTION_PLACES} decimal places")
+    return text
+
 
 def _required_citation_field(entry: dict[str, Any], field: str) -> str:
     """decision_ref / source_url, refused if null or a stringified null.
@@ -169,8 +190,8 @@ def rows_from_mapped() -> list[dict[str, str]]:
                 "kato_version": version,
                 "name_ru": name_ru,
                 "name_kk": name_kk,
-                "rate": f"{float(entry['rate']):.2f}",
-                "base_rate": f"{base_percent / 100:.2f}",
+                "rate": fraction_text(float(entry["rate"])),
+                "base_rate": fraction_text(base_percent / 100),
                 "valid_from": f"{year}-01-01",
                 "valid_to": f"{year}-12-31",
                 "decision_ref": _required_citation_field(entry, "decision_ref"),

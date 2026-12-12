@@ -55,6 +55,7 @@ from __future__ import annotations
 import email.message
 import hashlib
 import json
+import re
 import time
 import urllib.error
 from pathlib import Path
@@ -650,6 +651,53 @@ def test_the_origin_check_still_runs_when_the_new_rate_is_spelled_only() -> None
     assert result["year"] == 2026
     assert readings["transition"]["kind"] == "substantive"
     assert result["outcome"] == CONFLICT
+
+
+# Карабалыкский район, G26NL00288M (sha256 of the Russian PDF
+# ea5d566b05d61aca50ddaeb7a584f060edf89609ce73ace8397aca636089f061, Kazakh
+# bc4bac8018ed42c052ddde48476fb7e79b1dc39aab5b129bc8842da9d9a5c28a, both fetched
+# live 2026-12-12). The new rate carries a decimal comma in both languages, which
+# every digit pattern stopped at, so the document sat in the queue unparsed.
+DECIMAL_COMMA = _fixture("G26NL00288M.txt")
+DECIMAL_COMMA_KAZ = _fixture("G26NL00288M.kaz.txt")
+
+
+def test_a_decimal_comma_rate_confirms_from_the_russian_digit_and_the_kazakh_file() -> None:
+    """Never names the rate: the two files must agree, and on a fractional percent."""
+    result = classify(DECIMAL_COMMA, kazakh_text=DECIMAL_COMMA_KAZ)
+    readings = {r["reader"]: r for r in result["readings"]}
+    digit = readings["digit"]["rate_percent"]
+    assert digit is not None
+    assert digit != int(digit)
+    assert readings["transition"]["rate_percent"] == digit
+    assert readings["kazakh"]["rate_percent"] == digit
+    assert result["outcome"] == CONFIRMED
+    assert result["rate"] * 100 == pytest.approx(digit)
+    assert readings["digit"]["detail"] in result["sentence"]
+
+
+def test_a_decimal_comma_rate_is_read_whole_never_as_a_fragment() -> None:
+    """The digit each reader kept must include the comma, not the part before or after it."""
+    result = classify(DECIMAL_COMMA, kazakh_text=DECIMAL_COMMA_KAZ)
+    readings = {r["reader"]: r for r in result["readings"]}
+    for reader in ("digit", "transition", "kazakh"):
+        assert re.search(r"\d,\d", readings[reader]["detail"]), reader
+
+
+def test_a_decimal_comma_rate_never_confirms_on_the_russian_numeral_alone() -> None:
+    result = classify(DECIMAL_COMMA, kazakh_text=KAZ_WITHOUT_A_RATE)
+    assert result["outcome"] == UNPARSED
+    assert "only one independent reading" in result["reason"]
+    assert "rate" not in result
+
+
+def test_a_kazakh_copy_with_other_decimals_disagrees_rather_than_confirming() -> None:
+    """Both files decimal, different digits after the comma: a conflict, never a pick."""
+    other = re.sub(r"(\d,)(\d+)(\s*пайыз)", r"\g<1>\g<2>5\3", DECIMAL_COMMA_KAZ)
+    assert other != DECIMAL_COMMA_KAZ
+    result = classify(DECIMAL_COMMA, kazakh_text=other)
+    assert result["outcome"] == CONFLICT
+    assert "readers disagree" in result["reason"]
 
 
 # A Kazakh document that is fetched and readable but states no rate pair: the

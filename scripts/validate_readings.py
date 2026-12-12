@@ -325,7 +325,11 @@ def validate_verdict(verdict: dict[str, Any]) -> str | None:
         return "no task text on file to verify the quoted_span against"
     if span not in text:
         return "quoted_span does not appear in the document's text -- produced, not read"
-    percent_digits = str(int(round(rate * 100)))
+    # Written the way the decisions write it: `3`, and `2,5` with a decimal comma.
+    percent = round(rate * 100, 2)
+    percent_digits = (
+        str(int(percent)) if percent == int(percent) else f"{percent:g}".replace(".", ",")
+    )
     if percent_digits not in span:
         return (
             f"quoted_span does not contain the rate's digits ({percent_digits}) -- "

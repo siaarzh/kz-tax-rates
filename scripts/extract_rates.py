@@ -52,6 +52,7 @@ import ssl
 import time
 import urllib.error
 import urllib.request
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -206,6 +207,26 @@ FROM_OLD_RATE = r"(?:с|в\s+размере)"
 # by either of them would be reader 2's reading counted twice.
 SPELLED_NEW_RATE = r"\(\s*[А-Яа-яЁё]+\s*\)\s*процент"
 
+# A rate as written in digits, with an optional decimal comma. Карабалыкский
+# район, G26NL00288M, writes `с 4 до 2,5 процента` and its Kazakh copy
+# `4 пайыздан 2,5 пайызға дейін`: a half-percent rate, inside the 2..6 band the
+# article allows. Every digit pattern read `\d+` alone, so the comma stopped all
+# of them and the document sat in the queue unparsed. That was the safe failure,
+# but only by luck of the comma's position: nothing guaranteed a reader would
+# not take the `2` or the `5` alone.
+#
+# **A comma only, never a full stop.** The sentence splitter breaks on `. `,
+# and no decision in the corpus writes `2.5`; reading it would be extrapolation.
+# Measured 2026-12-12: across the 339 covered documents this widening changes the
+# outcome of G26NL00288M and nothing else.
+PERCENT_NUMBER = r"\d+(?:,\d+)?"
+
+
+def _percent(digits: str) -> int | float:
+    """`3` -> 3, `2,5` -> 2.5. An int stays an int so whole-percent rows keep their bytes."""
+    return float(digits.replace(",", ".")) if "," in digits else int(digits)
+
+
 # READER 4's vocabulary. Only the three numerals actually observed across the
 # nineteen 2026 decisions. **бес (5) and алты (6) are deliberately absent**:
 # adding them would be extrapolation, and an unknown word must refuse rather
@@ -223,8 +244,8 @@ KAZAKH_NUMERALS = {"екі": 2, "үш": 3, "төрт": 4}
 # those documents **silently**, which is the worst failure shape here — a
 # perfectly readable document reported as unreadable.
 KAZAKH_PAIR = re.compile(
-    r"(\d+)\s*(?:\(\s*([^()]{1,15}?)\s*\))?\s*(?:пайыз\S*|%\S*)"
-    r"[^.\d]{0,24}?\s*(\d+)\s*(?:\(\s*([^()]{1,15}?)\s*\))?\s*(?:пайыз|%)"
+    rf"({PERCENT_NUMBER})\s*(?:\(\s*([^()]{{1,15}}?)\s*\))?\s*(?:пайыз\S*|%\S*)"
+    rf"[^.\d]{{0,24}}?\s*({PERCENT_NUMBER})\s*(?:\(\s*([^()]{{1,15}}?)\s*\))?\s*(?:пайыз|%)"
 )
 
 # A document that has been amended or repealed still serves its original text,
@@ -328,7 +349,7 @@ class Reading(NamedTuple):
     """One reader's answer, why it has none, and what it read to get there."""
 
     reader: str
-    rate_percent: int | None
+    rate_percent: int | float | None
     detail: str
     kind: str = READ
 
@@ -518,10 +539,10 @@ def read_digit(sentence: str) -> Reading:
     Reads Arabic digits only, anchored on the preposition that introduces the
     new rate. Blind to the spelled word.
     """
-    match = re.search(rf"\b{TO_NEW_RATE}\s+(\d+)\s*(?:\(|%|процент)", sentence)
+    match = re.search(rf"\b{TO_NEW_RATE}\s+({PERCENT_NUMBER})\s*(?:\(|%|процент)", sentence)
     if not match:
         return Reading("digit", None, "no `на|до <digit>` clause in the sentence", NO_MATCH)
-    return Reading("digit", int(match.group(1)), match.group(0).strip())
+    return Reading("digit", _percent(match.group(1)), match.group(0).strip())
 
 
 def read_word(sentence: str) -> Reading:
@@ -560,22 +581,36 @@ def read_transition(sentence: str, year: int | None) -> Reading:
     from something other than the statutory base for that year.
     """
     match = re.search(
-        rf"\b{FROM_OLD_RATE}\s+(\d+)\s*(?:\(|%|процент).*?\b{TO_NEW_RATE}\s+(\d+)\s*(?:\(|%|процент)",
+        rf"\b{FROM_OLD_RATE}\s+({PERCENT_NUMBER})\s*(?:\(|%|процент)"
+        rf".*?\b{TO_NEW_RATE}\s+({PERCENT_NUMBER})\s*(?:\(|%|процент)",
         sentence,
     )
-    new: int | None
+    if not match:
+        # One unit shared by both numbers: `с 4 до 2,5 процента` (G26NL00288M),
+        # `с 4 до 3 процентов` (G25MB32281M, G25PA27332M). The old number is bare,
+        # so the pair must be adjacent: with `.*?` between them a bare `с 1` from
+        # `с 1 января` would be read as the old rate.
+        match = re.search(
+            rf"\b{FROM_OLD_RATE}\s+({PERCENT_NUMBER})\s+{TO_NEW_RATE}\s+({PERCENT_NUMBER})"
+            r"\s*(?:\(|%|процент)",
+            sentence,
+        )
+    new: int | float | None
     if match:
-        old, new, clause = int(match.group(1)), int(match.group(2)), match.group(0).strip()
+        old, new = _percent(match.group(1)), _percent(match.group(2))
+        clause = match.group(0).strip()
     else:
         # The new rate written only as a word (SPELLED_NEW_RATE): no rate to take,
         # but the old digit is still here, so the origin check still runs.
         spelled_only = re.search(
-            rf"\b{FROM_OLD_RATE}\s+(\d+)\s*(?:\(|%|процент).*?\b{TO_NEW_RATE}\s+{SPELLED_NEW_RATE}",
+            rf"\b{FROM_OLD_RATE}\s+({PERCENT_NUMBER})\s*(?:\(|%|процент)"
+            rf".*?\b{TO_NEW_RATE}\s+{SPELLED_NEW_RATE}",
             sentence,
         )
         if not spelled_only:
             return Reading("transition", None, "no `с|в размере X … на|до Y` pair", NO_MATCH)
-        old, new, clause = int(spelled_only.group(1)), None, spelled_only.group(0).strip()
+        old, new = _percent(spelled_only.group(1)), None
+        clause = spelled_only.group(0).strip()
     if new is not None and new >= old:
         return Reading("transition", None, f"not a понижение: {old} -> {new}", SUBSTANTIVE)
     # **A check with no input has not passed — it could not run.** The origin
@@ -729,7 +764,7 @@ def read_kazakh(kazakh_text: str | None, unavailable: str | None = None) -> Read
         return Reading("kazakh", None, "no `N пайыздан M пайыз` pair in the Kazakh text", NO_MATCH)
 
     old, old_word, new, new_word = match.groups()
-    if int(new) >= int(old):
+    if _percent(new) >= _percent(old):
         return Reading("kazakh", None, f"not a понижение in Kazakh: {old} -> {new}", SUBSTANTIVE)
 
     # When the Kazakh spells the number too, it must agree with its own digit.
@@ -742,7 +777,7 @@ def read_kazakh(kazakh_text: str | None, unavailable: str | None = None) -> Read
         spelled = KAZAKH_NUMERALS.get(word.strip().lower())
         if spelled is None:
             return Reading("kazakh", None, f"unknown Kazakh numeral {word.strip()!r}", SUBSTANTIVE)
-        if spelled != int(digits):
+        if spelled != _percent(digits):
             return Reading(
                 "kazakh",
                 None,
@@ -750,7 +785,7 @@ def read_kazakh(kazakh_text: str | None, unavailable: str | None = None) -> Read
                 SUBSTANTIVE,
             )
 
-    return Reading("kazakh", int(new), match.group(0).strip())
+    return Reading("kazakh", _percent(new), match.group(0).strip())
 
 
 def read_year(text: str) -> int | None:
@@ -1087,7 +1122,8 @@ def classify(
         }
 
     percent = values.pop()
-    rate = percent / 100
+    # Through Decimal so 2.5 becomes the double nearest 0.025, not 2.5/100's rounding.
+    rate = float(Decimal(str(percent)) / 100)
     if not (RATE_MIN <= rate <= RATE_MAX):
         return {
             **result,
