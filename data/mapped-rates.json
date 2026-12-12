@@ -1,8 +1,8 @@
 {
   "rule": "oblast from two agreeing sources when the text names one, else the registry facet alone; then exactly one district inside it from the citation, or from the title when the citation names none",
   "counts": {
-    "mapped": 158,
-    "unmapped-no-district-matched": 6,
+    "mapped": 165,
+    "unmapped-no-district-matched": 7,
     "unmapped-jurisdiction-type-not-stated": 2
   },
   "rows": [
@@ -435,6 +435,24 @@
       "kato": "153600000",
       "name_ru": "Байганинский район",
       "name_kk": "Байғанин ауданы",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G25CE00267M",
+      "rate": 0.02,
+      "year": 2026,
+      "decision_ref": "Решение Иргизского районного маслихата Актюбинской области от 4 ноября 2025 года № 267",
+      "source_url": "https://adilet.zan.kz/rus/docs/G25CE00267M",
+      "outcome": "mapped",
+      "oblast_kato": "150000000",
+      "oblast_name": "Актюбинская область",
+      "candidates": [
+        "Иргизский район"
+      ],
+      "oblast_source": "both",
+      "kato": "156800000",
+      "name_ru": "Иргизский район",
+      "name_kk": "Ырғыз ауданы",
       "district_source": "citation"
     },
     {
@@ -2947,6 +2965,126 @@
       "kato": "271000000",
       "name_ru": "Уральск Г.А.",
       "name_kk": "Орал Қ.Ә.",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G26BM08572M",
+      "rate": 0.02,
+      "year": 2027,
+      "decision_ref": "Решение Жаксынского районного маслихата Акмолинской области от 10 июля 2026 года № 8С-57-2",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26BM08572M",
+      "outcome": "mapped",
+      "oblast_kato": "110000000",
+      "oblast_name": "Акмолинская область",
+      "candidates": [
+        "Жаксынский район"
+      ],
+      "oblast_source": "both",
+      "kato": "115200000",
+      "name_ru": "Жаксынский район",
+      "name_kk": "Жақсы ауданы",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G26ME31232M",
+      "rate": 0.02,
+      "year": 2027,
+      "decision_ref": "Решение Мангистауского районного маслихата Мангистауской области от 5 августа 2026 года № 31/232",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26ME31232M",
+      "outcome": "mapped",
+      "oblast_kato": "470000000",
+      "oblast_name": "Мангистауская область",
+      "candidates": [
+        "Мангистауский район"
+      ],
+      "oblast_source": "both",
+      "kato": "474600000",
+      "name_ru": "Мангистауский район",
+      "name_kk": "Маңғыстау ауданы",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G26NI00221M",
+      "rate": 0.02,
+      "year": 2027,
+      "decision_ref": "Решение Джангельдинского районного маслихата Костанайской области от 28 августа 2026 года № 221",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NI00221M",
+      "outcome": "unmapped-no-district-matched",
+      "oblast_kato": "390000000",
+      "oblast_name": "Костанайская область",
+      "candidates": [],
+      "oblast_source": "both"
+    },
+    {
+      "document_id": "G26NJ00485M",
+      "rate": 0.03,
+      "year": 2027,
+      "decision_ref": "Решение Житикаринского районного маслихата Костанайской области от 12 октября 2026 года № 485",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NJ00485M",
+      "outcome": "mapped",
+      "oblast_kato": "390000000",
+      "oblast_name": "Костанайская область",
+      "candidates": [
+        "Житикаринский район"
+      ],
+      "oblast_source": "both",
+      "kato": "394400000",
+      "name_ru": "Житикаринский район",
+      "name_kk": "Жітіқара ауданы",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G26NT00281M",
+      "rate": 0.03,
+      "year": 2027,
+      "decision_ref": "Решение Федоровского районного маслихата Костанайской области от 12 октября 2026 года № 281",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NT00281M",
+      "outcome": "mapped",
+      "oblast_kato": "390000000",
+      "oblast_name": "Костанайская область",
+      "candidates": [
+        "Федоровский район"
+      ],
+      "oblast_source": "both",
+      "kato": "396800000",
+      "name_ru": "Федоровский район",
+      "name_kk": "Федоров ауданы",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G26PL25556M",
+      "rate": 0.03,
+      "year": 2027,
+      "decision_ref": "Решение Успенского районного маслихата Павлодарской области от 18 сентября 2026 года № 255/56",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26PL25556M",
+      "outcome": "mapped",
+      "oblast_kato": "550000000",
+      "oblast_name": "Павлодарская область",
+      "candidates": [
+        "Успенский район"
+      ],
+      "oblast_source": "both",
+      "kato": "556400000",
+      "name_ru": "Успенский район",
+      "name_kk": "Успен ауданы",
+      "district_source": "citation"
+    },
+    {
+      "document_id": "G26SH00352M",
+      "rate": 0.03,
+      "year": 2027,
+      "decision_ref": "Решение Кызылжарского районного маслихата Северо-Казахстанской области от 13 октября 2026 года № 35/2",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26SH00352M",
+      "outcome": "mapped",
+      "oblast_kato": "590000000",
+      "oblast_name": "Северо-Казахстанская область",
+      "candidates": [
+        "Кызылжарский район"
+      ],
+      "oblast_source": "both",
+      "kato": "595000000",
+      "name_ru": "Кызылжарский район",
+      "name_kk": "Қызылжар ауданы",
       "district_source": "citation"
     }
   ]

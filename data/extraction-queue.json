@@ -1690,6 +1690,55 @@
       "terminal": false
     },
     {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/040/g26nl00288m.25-08-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "bc4bac8018ed42c052ddde48476fb7e79b1dc39aab5b129bc8842da9d9a5c28a",
+      "document_id": "G26NL00288M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NL00288M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/968/g26nl00288m.25-08-2026.rus.pdf",
+      "pdf_sha256": "ea5d566b05d61aca50ddaeb7a584f060edf89609ce73ace8397aca636089f061",
+      "pdf_bytes": 44700,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": null,
+          "detail": "no `на|до <digit>` clause in the sentence",
+          "kind": "no-match"
+        },
+        {
+          "reader": "word",
+          "rate_percent": null,
+          "detail": "no `(<слово>) процент` in the sentence",
+          "kind": "no-match"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": null,
+          "detail": "no `с|в размере X … на|до Y` pair",
+          "kind": "no-match"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": null,
+          "detail": "no `N пайыздан M пайыз` pair in the Kazakh text",
+          "kind": "no-match"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить на территории Карабалыкского района ставку налога при применении специального налогового режима на основе упрощенной декларации с 4 до 2,5 процента для индивидуальных предпринимателей и юридических лиц – резидентов Республики Казахстан, соответствующих условиям, предусмотренным пунктом 1 Налогового кодекса.статьи 723 2.",
+      "year": 2027,
+      "year_source": "in-force-date",
+      "decision_ref": "Решение Карабалыкского районного маслихата Костанайской области от 25 августа 2026 года № 288",
+      "in_force_from": "2027-01-01",
+      "outcome": "unparsed",
+      "reason": "no reader produced a rate",
+      "terminal": false
+    },
+    {
       "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/904/g26pa32242m.03-06-2026.kaz.pdf",
       "kazakh_pdf_sha256": "7a8185e51d1d0ba92aed3553e42211e351b1cedbab103d75c3c8b15775a0f346",
       "document_id": "G26PA32242M",
@@ -2288,8 +2337,8 @@
       "terminal": false
     },
     {
-      "kazakh_pdf_url": null,
-      "kazakh_pdf_sha256": null,
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/992/v25gk037656.22-12-2025.kaz.pdf",
+      "kazakh_pdf_sha256": "ff9a877b088c5430f082cc3ffb1f8ae9b41ba5a97b102e74ed744ea78b53e236",
       "document_id": "V25GK037656",
       "source_url": "https://adilet.zan.kz/rus/docs/V25GK037656",
       "pdf_url": "https://adilet.zan.kz/files/pdf/000/v25gk037656.22-12-2025.rus.pdf",
@@ -2301,8 +2350,8 @@
         {
           "reader": "kazakh",
           "rate_percent": null,
-          "detail": "UNAVAILABLE: HTTPError: HTTP Error 404: ",
-          "kind": "unavailable"
+          "detail": "no `N пайыздан M пайыз` pair in the Kazakh text",
+          "kind": "no-match"
         }
       ],
       "sentence": null,

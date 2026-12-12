@@ -12,6 +12,7 @@ Public, free, no key, no rate limit worth naming. Take the JSON.
 
 https://siaarzh.github.io/kz-tax-rates/dist/rates.json       Все годы в одном файле
 https://siaarzh.github.io/kz-tax-rates/dist/rates-2026.json  Только 2026 год, та же схема
+https://siaarzh.github.io/kz-tax-rates/dist/rates-2027.json  Только 2027 год, та же схема
 https://siaarzh.github.io/kz-tax-rates/data/rates.csv        Источник истины, одна строка на район и период
 https://siaarzh.github.io/kz-tax-rates/datapackage.json      Frictionless: типы столбцов обеих таблиц
 https://siaarzh.github.io/kz-tax-rates/dist/llms.txt         Описание схемы для машинного читателя
@@ -62,7 +63,7 @@ obtained. No rate is invented, inferred or filled in: every row traces to a spec
 sentence in a specific published decision, and disagreement between independent readers
 is thrown away rather than resolved.
 
-Rows: 158. Extracted from the decision by rule: 158.
+Rows: 165. Extracted from the decision by rule: 165.
 
 A machine-extracted row was parsed out of the published decision text by
 scripts/extract_rates.py, not produced by a language model, and extraction_method says
@@ -71,5 +72,5 @@ so. Open source_url and read the sentence yourself before relying on the row.
 Base rate and the ±50% a maslikhat may apply: Налоговый кодекс Республики Казахстан от 18 июля 2025 года № 214-VIII ЗРК, статья 726
 https://adilet.zan.kz/rus/docs/K2500000214
 
-Years present: 2026.
-Built: 2026-09-12T06:14:58Z.
+Years present: 2026, 2027.
+Built: 2026-12-12T05:38:30Z.
