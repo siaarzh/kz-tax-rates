@@ -1247,17 +1247,22 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
     2026-10-28: no-sentence 150 -> 149 (G25CE00267M, new rate spelled only, now
     confirmed) and no-kazakh-text 4 -> 3 (G26BM08572M, whose Kazakh copy adilet
     has since published).
+
+    2026-12-12: unmapped-no-district-matched 6 -> 7 (G26NI00221M spells the
+    district differently from the classifier) and other 0 -> 1 (G26NL00288M,
+    a half-percent rate no reader parses yet).
     """
     counts = {group["category"]: group["count"] for group in grouped_refusals()}
     assert counts == {
         "no-sentence": 149,
         "other-regime": 8,
-        "unmapped-no-district-matched": 6,
+        "unmapped-no-district-matched": 7,
         "repealed": 4,
         "no-kazakh-text": 3,
         "unmapped-jurisdiction-type-not-stated": 2,
+        "other": 1,
     }
-    assert sum(counts.values()) == 172
+    assert sum(counts.values()) == 174
 
 
 def test_every_refused_document_is_counted_exactly_once() -> None:
@@ -1268,10 +1273,10 @@ def test_every_refused_document_is_counted_exactly_once() -> None:
 
 
 def test_absent_districts_are_exactly_the_ones_missing_from_the_real_csv() -> None:
-    """54 of 209 district-level КАТО codes have no published rate today."""
+    """51 of 209 district-level КАТО codes have no published rate today."""
     payload = build(list(csv.DictReader(RATES_CSV.open(encoding="utf-8", newline=""))))
     absent = absent_districts(payload)
-    assert len(absent) == 54
+    assert len(absent) == 51
     published = {row["kato"] for group in payload["years"].values() for row in group["rates"]}
     assert published.isdisjoint({district["kato"] for district in absent})
 

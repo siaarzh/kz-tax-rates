@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-12T06:14:58Z",
+  "generated_at": "2026-12-12T05:38:30Z",
   "kato_version": "NK RK 11-2025",
   "licence": "MIT",
   "not_tax_advice": "Not tax advice. This is a machine-readable copy of published legal facts, each row citing its primary source. It interprets nothing and does not say what you owe. Read the linked decision before relying on a rate.",
   "not_tax_advice_ru": "Не является налоговой консультацией. Это машиночитаемая копия сведений из опубликованных нормативных правовых актов; в каждой строке стоит ссылка на первоисточник. Здесь нет ни толкования норм, ни расчёта налога. Прежде чем полагаться на ставку, откройте само решение.",
   "verification": {
-    "rows": 158,
-    "machine_extracted": 158
+    "rows": 165,
+    "machine_extracted": 165
   },
   "years": {
     "2026": {
@@ -452,6 +452,17 @@
           "decision_ref": "Решение Шалкарского районного маслихата Актюбинской области от 12 ноября 2025 года № 534",
           "source_url": "https://adilet.zan.kz/rus/docs/G25CM00534M",
           "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G25CM00534M"
+        },
+        {
+          "kato": "156800000",
+          "name_ru": "Иргизский район",
+          "name_kk": "Ырғыз ауданы",
+          "oblast_ru": "Актюбинская область",
+          "oblast_kk": "Ақтөбе облысы",
+          "rate": 0.02,
+          "decision_ref": "Решение Иргизского районного маслихата Актюбинской области от 4 ноября 2025 года № 267",
+          "source_url": "https://adilet.zan.kz/rus/docs/G25CE00267M",
+          "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G25CE00267M"
         },
         {
           "kato": "191000000",
@@ -1753,7 +1764,7 @@
         }
       ],
       "coverage": {
-        "districts": 158,
+        "districts": 159,
         "estimated_total": 200,
         "complete": false
       }
