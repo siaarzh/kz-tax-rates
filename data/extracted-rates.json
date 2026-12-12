@@ -8064,6 +8064,294 @@
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.02
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/360/g26me31232m.05-08-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "556ed9b4b17ed341cc62d6f7a4916bf083d71e31f667dc311ae1b471f9eacdbd",
+      "document_id": "G26ME31232M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26ME31232M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/648/g26me31232m.05-08-2026.rus.pdf",
+      "pdf_sha256": "9de25e3a7501d618e69622f54047b4b73b8db4dae0b6c33a9041d87a69d58e83",
+      "pdf_bytes": 44161,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 2,
+          "detail": "до 2 (",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": 2,
+          "detail": "(двух) процент",
+          "kind": "read"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 2,
+          "detail": "с 4 (четырех) процентов до 2 (",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 2,
+          "detail": "4 (төрт) пайыздан 2 (екі) пайыз",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить размер ставки исчисления корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации производится налогоплательщиком самостоятельно путем применения к объекту налогообложения за отчетный налоговый период ставки по Мангистаускому району с 4 (четырех) процентов до 2 (двух) процентов.",
+      "year": 2027,
+      "year_source": "in-force-date",
+      "decision_ref": "Решение Мангистауского районного маслихата Мангистауской области от 5 августа 2026 года № 31/232",
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.02
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/520/g26ni00221m.28-08-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "f62052152c52429739f22b0ec7a08c47432b35617a5ea5818c65506eb736bdbf",
+      "document_id": "G26NI00221M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NI00221M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/488/g26ni00221m.28-08-2026.rus.pdf",
+      "pdf_sha256": "09fd04d214cb4e0e3e59faf2be232249c21a22ac376ce3a730ea28ef30a504f4",
+      "pdf_bytes": 44040,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 2,
+          "detail": "до 2 процент",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": null,
+          "detail": "no `(<слово>) процент` in the sentence",
+          "kind": "no-match"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 2,
+          "detail": "с 4 процентов до 2 процент",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 2,
+          "detail": "4 пайыздан 2 пайыз",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить в 2027 году размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Джангельдинскому району с 4 процентов до 2 процентов к объекту налогообложения за отчетный налоговый период.",
+      "year": 2027,
+      "year_source": "tax-period",
+      "decision_ref": "Решение Джангельдинского районного маслихата Костанайской области от 28 августа 2026 года № 221",
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.02
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/320/g26nj00485m.12-10-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "5a55f8feac70bbea61ad16d1bd947048e8b793b05533d1594a011cd2107b236f",
+      "document_id": "G26NJ00485M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NJ00485M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/672/g26nj00485m.12-10-2026.rus.pdf",
+      "pdf_sha256": "f11efcbf6d9adeeda8e26881ead26b2385102f0bc1737e7ced18e4f0fc8cf89a",
+      "pdf_bytes": 45181,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 3,
+          "detail": "до 3%",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": null,
+          "detail": "no `(<слово>) процент` in the sentence",
+          "kind": "no-match"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 3,
+          "detail": "с 4% до 3%",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 3,
+          "detail": "4%-дан 3%",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Житикаринскому району с 4% до 3% к объекту налогообложения за отчетный налоговый период.",
+      "year": 2027,
+      "year_source": "in-force-date",
+      "decision_ref": "Решение Житикаринского районного маслихата Костанайской области от 12 октября 2026 года № 485",
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.03
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/224/g26nt00281m.12-10-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "f469832093654389cdc293d07f50fcac9da6abc287d87646796ace0dc7dd9b18",
+      "document_id": "G26NT00281M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26NT00281M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/768/g26nt00281m.12-10-2026.rus.pdf",
+      "pdf_sha256": "da98a83b75c30fcc4eb1ae8e99feec3cd1fa2738f22a73a9826301c50cb68e56",
+      "pdf_bytes": 44281,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 3,
+          "detail": "до 3 процент",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": null,
+          "detail": "no `(<слово>) процент` in the sentence",
+          "kind": "no-match"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 3,
+          "detail": "с 4 процентов до 3 процент",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 3,
+          "detail": "4 пайыздан 3 пайыз",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить в 2027 году размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Федоровскому району с 4 процентов до 3 процентов к объекту налогообложения за отчетный налоговый период.",
+      "year": 2027,
+      "year_source": "tax-period",
+      "decision_ref": "Решение Федоровского районного маслихата Костанайской области от 12 октября 2026 года № 281",
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.03
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/968/g26pl25556m.18-09-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "3d491143e3a1e91af90cdc28a1809b8fd772e114d90b5413f3f95801061330c6",
+      "document_id": "G26PL25556M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26PL25556M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/040/g26pl25556m.18-09-2026.rus.pdf",
+      "pdf_sha256": "3f72c546f4d7157942a83283f748ed7b5801e059230ef9e50970ab9932a05ed4",
+      "pdf_bytes": 44975,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 3,
+          "detail": "на 3 (",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": 3,
+          "detail": "(три) процент",
+          "kind": "read"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 3,
+          "detail": "с 4 (четырех) процентов на 3 (",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 3,
+          "detail": "4 (төрт) пайыздан 3 (үш) пайыз",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации в Успенском районе с 4 (четырех) процентов на 3 (три) процента.",
+      "year": 2027,
+      "year_source": "in-force-date",
+      "decision_ref": "Решение Успенского районного маслихата Павлодарской области от 18 сентября 2026 года № 255/56",
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.03
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/896/g26sh00352m.13-10-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "5864b6b5b7d30bae5934b4f6043c6d5f69ec7e2e570ac30e322ef2af35c5c14a",
+      "document_id": "G26SH00352M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26SH00352M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/096/g26sh00352m.13-10-2026.rus.pdf",
+      "pdf_sha256": "ce48259d334a312dba397cf353033d4fe06fcb3f48474f3abc13dc477a57d1af",
+      "pdf_bytes": 44508,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 3,
+          "detail": "на 3 (",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": 3,
+          "detail": "(три) процент",
+          "kind": "read"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 3,
+          "detail": "с 4 (четырех) процентов на 3 (",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 3,
+          "detail": "4 (төрт) пайыздан 3 (үш) пайыз",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации в Кызылжарском районе Северо-Казахстанской области с 4 (четырех) процентов на 3 (три) процента по доходам полученным (подлежащим получению) в 2027 году.",
+      "year": 2027,
+      "year_source": "tax-period",
+      "decision_ref": "Решение Кызылжарского районного маслихата Северо-Казахстанской области от 13 октября 2026 года № 35/2",
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.03
     }
   ]
 }

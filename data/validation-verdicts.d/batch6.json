@@ -1,0 +1,101 @@
+[
+ {
+  "document_id": "G25CE00267M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.02,
+  "year": 2026,
+  "quoted_span": "ставки в Иргизском районе с 4 ( четырех) процентов на (два) процента",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "The Russian text writes the new rate only in words ('(два) процента'), so the span has no digit for it; the Kazakh text has '4 (төрт) пайыздан 2 (екі) пайызға' and agrees. No end year."
+ },
+ {
+  "document_id": "G26BM08572M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.02,
+  "year": 2027,
+  "quoted_span": "Понизить размер ставки, установленной частью первой Налогового статьи 726 кодекса Республики Казахстан в Жаксынском районе с 4 % на 2%",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "The text does not name the simplified declaration; it lowers the rate set by part one of article 726 of the Tax Code. No end year."
+ },
+ {
+  "document_id": "G26ME31232M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.02,
+  "year": 2027,
+  "quoted_span": "ставки по Мангистаускому району с 4 (четырех) процентов до 2 (двух) процентов",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "No end year."
+ },
+ {
+  "document_id": "G26NI00221M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.02,
+  "year": 2027,
+  "quoted_span": "Понизить в 2027 году размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Джангельдинскому району с 4 процентов до 2 процентов",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": ""
+ },
+ {
+  "document_id": "G26NJ00485M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.03,
+  "year": 2027,
+  "quoted_span": "по Житикаринскому району с 4% до 3%",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "No end year."
+ },
+ {
+  "document_id": "G26NL00288M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.025,
+  "year": 2027,
+  "quoted_span": "Понизить на территории Карабалыкского района ставку налога при применении специального налогового режима на основе упрощенной декларации с 4 до 2,5 процента",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "Stated for individual entrepreneurs and resident legal entities meeting the conditions of article 723(1) of the Tax Code. No end year."
+ },
+ {
+  "document_id": "G26NT00281M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.03,
+  "year": 2027,
+  "quoted_span": "Понизить в 2027 году размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Федоровскому району с 4 процентов до 3 процентов",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": ""
+ },
+ {
+  "document_id": "G26PL25556M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.03,
+  "year": 2027,
+  "quoted_span": "в Успенском районе с 4 (четырех) процентов на 3 (три) процента",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "No end year."
+ },
+ {
+  "document_id": "G26SH00352M",
+  "model": "claude-sonnet-5-5",
+  "verdict_date": "2026-12-12",
+  "rate": 0.03,
+  "year": 2027,
+  "quoted_span": "в Кызылжарском районе Северо-Казахстанской области с 4 (четырех) процентов на 3 (три) процента по доходам полученным (подлежащим получению) в 2027 году",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": ""
+ }
+]

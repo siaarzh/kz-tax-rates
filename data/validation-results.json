@@ -359,10 +359,10 @@
     },
     {
       "document_id": "G25GD00552M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.02,
       "parser_rate": null,
-      "reason": "G25GD00552M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.02) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25GD00552M; model read 0.02"
     },
     {
       "document_id": "G25GG00442M",
@@ -408,10 +408,10 @@
     },
     {
       "document_id": "G25HE00236M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.03,
       "parser_rate": null,
-      "reason": "G25HE00236M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.03) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25HE00236M; model read 0.03"
     },
     {
       "document_id": "G25IA46254M",
@@ -723,10 +723,10 @@
     },
     {
       "document_id": "G25PD23040M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.03,
       "parser_rate": null,
-      "reason": "G25PD23040M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.03) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25PD23040M; model read 0.03"
     },
     {
       "document_id": "G25PE36839M",
@@ -954,10 +954,10 @@
     },
     {
       "document_id": "G25UF33195M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.02,
       "parser_rate": null,
-      "reason": "G25UF33195M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.02) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25UF33195M; model read 0.02"
     },
     {
       "document_id": "G25UG32204M",
@@ -968,17 +968,17 @@
     },
     {
       "document_id": "G25UH00373M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.02,
       "parser_rate": null,
-      "reason": "G25UH00373M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.02) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25UH00373M; model read 0.02"
     },
     {
       "document_id": "G25UI28166M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.02,
       "parser_rate": null,
-      "reason": "G25UI28166M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.02) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25UI28166M; model read 0.02"
     },
     {
       "document_id": "G25UJ33228M",
@@ -1024,17 +1024,17 @@
     },
     {
       "document_id": "G25UP32197M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.02,
       "parser_rate": null,
-      "reason": "G25UP32197M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.02) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25UP32197M; model read 0.02"
     },
     {
       "document_id": "G25UQ02921M",
-      "outcome": "published_support_withdrawn",
+      "outcome": "escalated",
       "model_rate": 0.02,
       "parser_rate": null,
-      "reason": "G25UQ02921M IS PUBLISHED in data/rates.csv, but the parser no longer confirms a rate for it (model read 0.02) -- a human must check whether this district's row is still supported"
+      "reason": "parser has no confirmed rate for G25UQ02921M; model read 0.02"
     },
     {
       "document_id": "G25UR00281M",
@@ -1140,7 +1140,68 @@
       "model_rate": 0.03,
       "parser_rate": 0.03,
       "reason": "model agrees with the parser: 0.03"
+    },
+    {
+      "document_id": "G25CE00267M",
+      "outcome": "refused",
+      "reason": "quoted_span does not contain the rate's digits (2) -- any substring of the document would otherwise pass"
+    },
+    {
+      "document_id": "G26BM08572M",
+      "outcome": "agree",
+      "model_rate": 0.02,
+      "parser_rate": 0.02,
+      "reason": "model agrees with the parser: 0.02"
+    },
+    {
+      "document_id": "G26ME31232M",
+      "outcome": "agree",
+      "model_rate": 0.02,
+      "parser_rate": 0.02,
+      "reason": "model agrees with the parser: 0.02"
+    },
+    {
+      "document_id": "G26NI00221M",
+      "outcome": "agree",
+      "model_rate": 0.02,
+      "parser_rate": 0.02,
+      "reason": "model agrees with the parser: 0.02"
+    },
+    {
+      "document_id": "G26NJ00485M",
+      "outcome": "agree",
+      "model_rate": 0.03,
+      "parser_rate": 0.03,
+      "reason": "model agrees with the parser: 0.03"
+    },
+    {
+      "document_id": "G26NL00288M",
+      "outcome": "escalated",
+      "model_rate": 0.025,
+      "parser_rate": null,
+      "reason": "parser has no confirmed rate for G26NL00288M; model read 0.025"
+    },
+    {
+      "document_id": "G26NT00281M",
+      "outcome": "agree",
+      "model_rate": 0.03,
+      "parser_rate": 0.03,
+      "reason": "model agrees with the parser: 0.03"
+    },
+    {
+      "document_id": "G26PL25556M",
+      "outcome": "agree",
+      "model_rate": 0.03,
+      "parser_rate": 0.03,
+      "reason": "model agrees with the parser: 0.03"
+    },
+    {
+      "document_id": "G26SH00352M",
+      "outcome": "agree",
+      "model_rate": 0.03,
+      "parser_rate": 0.03,
+      "reason": "model agrees with the parser: 0.03"
     }
   ],
-  "parser_rates_fingerprint": "9f7e3cc23b057bd74a6d0cf356b63506b4fdd89a00cdea00ef3fb3d525efd984"
+  "parser_rates_fingerprint": "c146e1eef05ed876e8c335abe4438400c0aa2228a009007db73abec1194a835a"
 }
