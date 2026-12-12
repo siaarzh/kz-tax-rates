@@ -63,7 +63,7 @@ obtained. No rate is invented, inferred or filled in: every row traces to a spec
 sentence in a specific published decision, and disagreement between independent readers
 is thrown away rather than resolved.
 
-Rows: 165. Extracted from the decision by rule: 165.
+Rows: 166. Extracted from the decision by rule: 166.
 
 A machine-extracted row was parsed out of the published decision text by
 scripts/extract_rates.py, not produced by a language model, and extraction_method says
@@ -73,4 +73,4 @@ Base rate and the ±50% a maslikhat may apply: Налоговый кодекс �
 https://adilet.zan.kz/rus/docs/K2500000214
 
 Years present: 2026, 2027.
-Built: 2026-12-12T05:38:30Z.
+Built: 2026-12-12T12:25:28Z.
