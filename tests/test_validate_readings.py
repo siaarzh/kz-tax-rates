@@ -940,3 +940,30 @@ def test_the_duplicate_verdict_guard_actually_fires(gate: Path) -> None:
 
     with pytest.raises(ValueError, match="SYNDUP"):
         merge_verdicts()  # the real function refuses instead
+
+
+def test_a_decimal_rate_needs_its_whole_number_in_the_quoted_span(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A span cut before the decimal comma must not attest to a fractional rate.
+
+    The check rounded to a whole percent until 2026-12-12, so a span holding only
+    the digit before the comma passed for a rate it does not state.
+    """
+    from extract_rates import classify  # noqa: PLC0415
+
+    fixtures = Path(__file__).parent / "fixtures"
+    text = (fixtures / "G26NL00288M.txt").read_text(encoding="utf-8")
+    kazakh = (fixtures / "G26NL00288M.kaz.txt").read_text(encoding="utf-8")
+    parsed = classify(text, kazakh_text=kazakh)
+    sentence = parsed["sentence"]
+    monkeypatch.setattr(validate_readings, "TASKS_DIR", tmp_path)
+    (tmp_path / "G26NL00288M.json").write_text(json.dumps({"text": text}), encoding="utf-8")
+    verdict = {"document_id": "G26NL00288M", "rate": parsed["rate"], "refused": False}
+
+    assert validate_verdict({**verdict, "quoted_span": sentence}) is None
+
+    comma = sentence.index(",")
+    assert sentence[comma - 1].isdigit() and sentence[comma + 1].isdigit()
+    problem = validate_verdict({**verdict, "quoted_span": sentence[:comma]})
+    assert problem is not None and "digits" in problem

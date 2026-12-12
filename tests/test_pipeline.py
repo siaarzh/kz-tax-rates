@@ -1251,6 +1251,9 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
     2026-12-12: unmapped-no-district-matched 6 -> 7 (G26NI00221M spells the
     district differently from the classifier) and other 0 -> 1 (G26NL00288M,
     a half-percent rate no reader parses yet).
+
+    2026-12-12, later: other 1 -> 0 (G26NL00288M, readers now take a decimal
+    comma, confirmed and published).
     """
     counts = {group["category"]: group["count"] for group in grouped_refusals()}
     assert counts == {
@@ -1260,9 +1263,8 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
         "repealed": 4,
         "no-kazakh-text": 3,
         "unmapped-jurisdiction-type-not-stated": 2,
-        "other": 1,
     }
-    assert sum(counts.values()) == 174
+    assert sum(counts.values()) == 173
 
 
 def test_every_refused_document_is_counted_exactly_once() -> None:
@@ -1273,10 +1275,10 @@ def test_every_refused_document_is_counted_exactly_once() -> None:
 
 
 def test_absent_districts_are_exactly_the_ones_missing_from_the_real_csv() -> None:
-    """51 of 209 district-level КАТО codes have no published rate today."""
+    """50 of 209 district-level КАТО codes have no published rate today."""
     payload = build(list(csv.DictReader(RATES_CSV.open(encoding="utf-8", newline=""))))
     absent = absent_districts(payload)
-    assert len(absent) == 51
+    assert len(absent) == 50
     published = {row["kato"] for group in payload["years"].values() for row in group["rates"]}
     assert published.isdisjoint({district["kato"] for district in absent})
 
@@ -1323,3 +1325,28 @@ def test_the_absent_district_search_result_never_states_a_rate() -> None:
     body = template.split("function absentNode")[1].split("\n  var ALIAS_SHOWN")[0]
     assert "percent(shown" not in body
     assert "percent(rate" not in body
+
+
+def test_a_fractional_percent_is_published_exactly_never_rounded() -> None:
+    """The rate the parser reads from G26NL00288M must survive into rates.csv unchanged.
+
+    The publisher wrote every rate with two decimal places until 2026-12-12, which
+    turns a half-percent rate into a whole one that no decision set.
+    """
+    from extract_rates import classify  # noqa: PLC0415
+
+    fixtures = Path(__file__).parent / "fixtures"
+    parsed = classify(
+        (fixtures / "G26NL00288M.txt").read_text(encoding="utf-8"),
+        kazakh_text=(fixtures / "G26NL00288M.kaz.txt").read_text(encoding="utf-8"),
+    )
+    rate = parsed["rate"]
+    written = publish_rates.fraction_text(rate)
+    assert float(written) == rate
+    assert f"{rate:.2f}" != written
+
+
+def test_a_rate_finer_than_the_published_precision_is_refused() -> None:
+    finer = 1 / 37
+    with pytest.raises(SystemExit, match="decimal places"):
+        publish_rates.fraction_text(finer)
