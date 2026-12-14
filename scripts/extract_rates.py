@@ -457,8 +457,18 @@ def pdf_url(document_id: str, language: str = "rus", attempts: int = 3) -> str:
     return re.sub(r";jsessionid=[^?&]*", "", resolved)
 
 
+def pdf_file_name(url: str) -> str:
+    """The file name adilet gives one redaction, e.g. g25me24190m.05-08-2026.rus.pdf.
+
+    The date in it is the redaction's, so it changes when the act is amended or
+    repealed. The host and the numbered folder before it change for other
+    reasons and are not compared.
+    """
+    return url.rsplit("/", 1)[-1]
+
+
 def cached_document(
-    document_id: str, language: str = "rus", refresh: bool = False
+    document_id: str, language: str = "rus", refresh: bool = False, revalidate: bool = False
 ) -> tuple[str, bytes]:
     """The document's PDF bytes, from the cache when we already have them.
 
@@ -467,6 +477,12 @@ def cached_document(
     costs no request, which is what keeps a growing corpus from turning into a
     growing load.
 
+    **A cache hit is also blind to every later redaction.** G25ME24190M was
+    repealed on 2026-08-05 and its cached copy, from 2025-12-18, still read as
+    a live decision, so the superseded check never saw the repeal. `revalidate`
+    spends one redirect request to ask adilet for the current file name and
+    re-downloads when it differs.
+
     The cache is not committed: it is reproducible from the site, and the
     provenance that matters — the sha256 — is recorded on every extracted row.
     """
@@ -474,14 +490,16 @@ def cached_document(
     payload_path = CACHE / f"{document_id}.{language}.pdf"
     meta_path = CACHE / f"{document_id}.{language}.json"
 
+    current_url = pdf_url(document_id, language) if revalidate else None
     if payload_path.exists() and meta_path.exists() and not refresh:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         payload = payload_path.read_bytes()
-        if hashlib.sha256(payload).hexdigest() == meta.get("sha256"):
+        fresh = current_url is None or pdf_file_name(current_url) == pdf_file_name(meta["url"])
+        if fresh and hashlib.sha256(payload).hexdigest() == meta.get("sha256"):
             return str(meta["url"]), payload
         # A cached file that does not match its own hash is not a cached file.
 
-    url = pdf_url(document_id, language)
+    url = current_url or pdf_url(document_id, language)
     payload = fetch(url)
     payload_path.write_bytes(payload)
     meta_path.write_text(
@@ -796,8 +814,16 @@ def read_year(text: str) -> int | None:
     or accept an incorrect one. Silence is recoverable; a confident wrong year
     is not.
     """
-    found = {int(year) for pattern in YEAR_PATTERNS for year in re.findall(pattern, text)}
+    own_words = QUOTED_ACT_TITLE.sub(" ", text)
+    found = {int(year) for pattern in YEAR_PATTERNS for year in re.findall(pattern, own_words)}
     return found.pop() if len(found) == 1 else None
+
+
+# The title of another act, quoted where this one amends or repeals it. Its year
+# is the old act's: G26NN00011M (2026-12-08) removes «в 2026 году» from its
+# parent and was read as a 2026 decision from the very title it rewrites.
+# Measured over 479 cached documents: only that amendment and one repeal change.
+QUOTED_ACT_TITLE = re.compile(r"[\"«“]\s*Об?\s[^\"»”]*[\"»”]")
 
 
 def read_year_from_in_force(text: str) -> int | None:
@@ -1134,16 +1160,18 @@ def classify(
     return {**result, "outcome": CONFIRMED, "rate": rate}
 
 
-def extract(document_id: str) -> dict[str, Any]:
+def extract(document_id: str, revalidate: bool = False) -> dict[str, Any]:
     """Fetch one decision and classify it, recording what it was read from."""
-    url, payload = cached_document(document_id)
+    url, payload = cached_document(document_id, revalidate=revalidate)
     text = pdf_text(payload)
 
     # The Kazakh copy is a separate published file. A failure to fetch it is a
     # refusal by reader 4, never a fallback to the Russian text: falling back
     # would silently collapse four readings onto one substring.
     try:
-        kazakh_url, kazakh_payload = cached_document(document_id, language="kaz")
+        kazakh_url, kazakh_payload = cached_document(
+            document_id, language="kaz", revalidate=revalidate
+        )
         kazakh_text: str | None = pdf_text(kazakh_payload)
         kazakh_sha = hashlib.sha256(kazakh_payload).hexdigest()
         kazakh_error: str | None = None
@@ -1227,9 +1255,14 @@ def main() -> int:
         action="store_true",
         help="permit a write that drops documents the previous run covered",
     )
+    parser.add_argument(
+        "--revalidate",
+        action="store_true",
+        help="ask adilet for each document's current redaction and re-download a stale copy",
+    )
     arguments = parser.parse_args()
 
-    results = [extract(document_id) for document_id in arguments.document_ids]
+    results = [extract(document_id, arguments.revalidate) for document_id in arguments.document_ids]
     try:
         confirmed, conflicts, unparsed = write_outputs(results, arguments.allow_shrink)
     except WouldShrinkDataset as error:

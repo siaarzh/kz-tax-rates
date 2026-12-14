@@ -143,15 +143,17 @@ NOT_TAX_ADVICE_RU = (
 
 
 # Article 726 НК РК gives a maslikhat until 1 December of the preceding year to
-# adopt the next year's rate, so a future year's column is partly decided and
-# mostly not. It is said on the page only while a future column is drawn.
+# adopt the next year's rate, and adilet publishes a decision weeks after that,
+# so a future year's column stays partial past the deadline. The sentence once
+# said "until that date passes", which was false from 2 December. It is said on
+# the page only while a future column is drawn.
 #
 # Here rather than in the template, for the same reason the disclaimer is here:
 # a sentence about what the data means is a claim, and the page must not be able
 # to make one the build did not give it.
 FUTURE_YEAR_NOTE_RU = (
-    "Ставки на следующий год маслихаты принимают до 1 декабря. "
-    "Пока эта дата не прошла, столбец заполнен лишь частично."
+    "Ставки на следующий год маслихаты принимают до 1 декабря, а на adilet "
+    "решения появляются позже, поэтому этот столбец заполняется постепенно."
 )
 
 

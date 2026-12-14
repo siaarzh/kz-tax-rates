@@ -32,11 +32,14 @@ and being blocked is not recoverable by retrying.
 from __future__ import annotations
 
 import argparse
+import csv
 import html
 import json
 import re
 import time
 import urllib.parse
+from datetime import date
+from pathlib import Path
 from typing import Any
 
 from extract_rates import FETCH_BASE_URL, fetch
@@ -82,8 +85,25 @@ BODIES = {
 # Classification of an enumerated title. Keyword work, and it is the weak step:
 # it is applied to a COMPLETE listing, so what it cannot classify is counted
 # rather than lost.
-RATE_MARKERS = ("понижени", "ставки")
+#
+# **No year in the rule.** It required the newest swept year in the title, so
+# every decision for next year, and every title that names no year at all, was
+# filed as "other" and the weekly watch reported nothing new while councils
+# published 2027 rates. The year belongs to the extractor, which reads it from
+# the text; a title is only asked whether it is about changing a rate.
+RATE_MARKERS = ("ставк",)
+CHANGE_MARKERS = ("понижени", "снижени", "повышени")
 REPEAL_MARKERS = ("утративш", "утратил")
+
+# Every file that names a document the pipeline has already seen. A weekly diff
+# against last week's enumeration alone cannot tell "new" from "newly
+# classified", and a document reported new every week stops being read.
+KNOWN_SOURCES = (
+    ("data/discovered-decisions.json", ("documents", "rejected_titles")),
+    ("data/extracted-rates.json", ("rows",)),
+    ("data/extraction-queue.json", ("pending",)),
+)
+VERDICT_DIRECTORY = "data/validation-verdicts.d"
 
 # Derived, never typed. Two constants written to agree drift apart in silence —
 # the code simply stops doing what its name says, and nothing goes red.
@@ -156,13 +176,73 @@ def enumerate_body(
         time.sleep(PAUSE_SECONDS)
 
 
-def classify_title(title: str, year: int) -> str:
+def classify_title(title: str) -> str:
+    """Repeal, rate decision (or an amendment to one, whose title quotes it), or other."""
     lowered = title.lower()
     if any(marker in lowered for marker in REPEAL_MARKERS):
         return "repeal"
-    if all(marker in lowered for marker in RATE_MARKERS) and str(year) in title:
+    if all(marker in lowered for marker in RATE_MARKERS) and any(
+        marker in lowered for marker in CHANGE_MARKERS
+    ):
         return "rate-decision"
     return "other"
+
+
+def known_documents(root: Path = REPO_ROOT) -> set[str]:
+    """Every document id the pipeline has already discovered, extracted, queued or read.
+
+    Refuses rather than returning a short set: a missing source would make
+    every document it held look new, or, worse, an empty set would make the
+    diff below look like a fresh start.
+    """
+    known: set[str] = set()
+    for relative, keys in KNOWN_SOURCES:
+        content = json.loads((root / relative).read_text(encoding="utf-8"))
+        for key in keys:
+            known.update(entry["document_id"] for entry in content[key])
+    verdict_files = sorted((root / VERDICT_DIRECTORY).glob("*.json"))
+    if not verdict_files:
+        raise FileNotFoundError(f"no verdict files in {VERDICT_DIRECTORY}")
+    for path in verdict_files:
+        known.update(
+            entry["document_id"]
+            for entry in json.loads(path.read_text(encoding="utf-8"))
+            if entry.get("document_id")
+        )
+    if not known:
+        raise ValueError("the pipeline knows no documents; refusing to call everything new")
+    return known
+
+
+def watch_diff(
+    documents: dict[str, dict[str, Any]],
+    previous: list[dict[str, Any]],
+    known: set[str],
+) -> dict[str, Any]:
+    """What the weekly watch must read: rate decisions nobody has seen, and retitled ones.
+
+    "Seen" is the pipeline's files plus last week's rate decisions, so a
+    document the classifier newly recognises is listed once, then remembered.
+    A retitle matters because an amendment can rewrite its parent's title
+    (G25NN00309M lost «в 2026 году» on 2026-12-08).
+    """
+    previous_by_id = {entry["document_id"]: entry for entry in previous}
+    seen = known | {
+        key for key, value in previous_by_id.items() if value.get("kind") == "rate-decision"
+    }
+    rates = {key: value for key, value in documents.items() if value["kind"] == "rate-decision"}
+    return {
+        "known_to_pipeline": len(known),
+        "previous_enumerated": len(previous_by_id),
+        "new_rate_decisions": sorted(set(rates) - seen),
+        "retitled": sorted(
+            key
+            for key, value in documents.items()
+            if key in previous_by_id
+            and previous_by_id[key]["title"] != value["title"]
+            and (key in rates or previous_by_id[key].get("kind") == "rate-decision" or key in known)
+        ),
+    }
 
 
 def sweep(
@@ -172,7 +252,7 @@ def sweep(
     for body in bodies:
         for year in years:
             for document_id, title in enumerate_body(body, year, failures=failures):
-                kind = classify_title(title, max(years))
+                kind = classify_title(title)
                 documents.setdefault(
                     document_id,
                     {
@@ -266,9 +346,44 @@ def compare(documents: dict[str, dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def published_documents(root: Path = REPO_ROOT) -> list[str]:
+    """Document ids behind every published row, from the citation itself."""
+    with (root / "data" / "rates.csv").open(encoding="utf-8", newline="") as handle:
+        urls = {row["source_url"] for row in csv.DictReader(handle)}
+    return sorted(url.rstrip("/").rsplit("/", 1)[-1] for url in urls)
+
+
+def stale_published(document_ids: list[str]) -> dict[str, list[str]]:
+    """Published decisions whose current redaction on adilet is not the one we read.
+
+    A repeal or amendment does not get a new title in our listing; it changes
+    the parent's file. One redirect request per document, no download.
+    """
+    from extract_rates import CACHE, pdf_file_name, pdf_url  # noqa: PLC0415
+
+    report: dict[str, list[str]] = {"changed": [], "never_cached": [], "failed": []}
+    for document_id in document_ids:
+        meta_path = CACHE / f"{document_id}.rus.json"
+        if not meta_path.exists():
+            report["never_cached"].append(document_id)
+            continue
+        cached = pdf_file_name(json.loads(meta_path.read_text(encoding="utf-8"))["url"])
+        try:
+            current = pdf_file_name(pdf_url(document_id))
+        except Exception as error:  # noqa: BLE001 — recorded, never read as "unchanged"
+            report["failed"].append(f"{document_id}: {type(error).__name__}: {error}")
+            continue
+        if current != cached:
+            report["changed"].append(f"{document_id}: {cached} -> {current}")
+    return report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--years", type=int, nargs="+", default=[2025, 2026])
+    # Adoption years, not rate years: next year's rates are adopted this year,
+    # and a typed pair would stop seeing decisions adopted after it.
+    this_year = date.today().year
+    parser.add_argument("--years", type=int, nargs="+", default=[this_year - 1, this_year])
     parser.add_argument("--bodies", nargs="+", default=sorted(BODIES))
     parser.add_argument(
         "--sample",
@@ -276,7 +391,20 @@ def main() -> int:
         default=0,
         help="read this many unclassified documents to estimate the classifier's error rate",
     )
+    parser.add_argument(
+        "--check-published",
+        action="store_true",
+        help="only report published decisions amended or repealed since we cached them",
+    )
     arguments = parser.parse_args()
+
+    if arguments.check_published:
+        report = stale_published(published_documents())
+        for key, values in report.items():
+            print(f"{key}: {len(values)}")
+            for value in values:
+                print(f"  {value}")
+        return 1 if report["changed"] or report["failed"] else 0
 
     print(f"enumerating {len(arguments.bodies)} bodies x {len(arguments.years)} years", flush=True)
     failures: list[str] = []
@@ -287,9 +415,16 @@ def main() -> int:
         )
         return 1
     sample = sample_unclassified(documents, arguments.sample) if arguments.sample else None
+    previous = (
+        json.loads(ENUMERATED.read_text(encoding="utf-8"))["documents"]
+        if ENUMERATED.exists()
+        else []
+    )
+    watch = watch_diff(documents, previous, known_documents())
     result = {
         "method": "issuing-body enumeration (adilet facets, no title wording used)",
         "classification_sample": sample,
+        "watch": watch,
         # Named, never silent. A body-year that could not be listed is not a
         # body-year with no decisions, and the difference is the whole subject.
         "incomplete_listings": failures,
@@ -303,6 +438,12 @@ def main() -> int:
     print(f"\nwrote {ENUMERATED.relative_to(REPO_ROOT)}")
     for key, value in result["comparison"].items():
         print(f"  {key}: {value if not isinstance(value, list) else len(value)}")
+    print(f"\nnew rate decisions, unknown to the pipeline: {len(watch['new_rate_decisions'])}")
+    for document_id in watch["new_rate_decisions"]:
+        print(f"  {document_id}  {documents[document_id]['title'][:120]}")
+    print(f"retitled since the last enumeration: {len(watch['retitled'])}")
+    for document_id in watch["retitled"]:
+        print(f"  {document_id}  {documents[document_id]['title'][:120]}")
     return 0
 
 

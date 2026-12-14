@@ -556,13 +556,13 @@ def test_the_current_year_comes_from_the_build_not_the_clock(
 def test_a_future_year_says_the_column_is_only_partly_filled(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Art. 726 НК РК: the next year's rate is adopted by 1 December, so until
-    that date passes the column is partly decided and mostly not."""
+    """Art. 726 НК РК: the next year's rate is adopted by 1 December and
+    published later, so the column stays partial past that date too."""
     _pin(monkeypatch, 2025)
     page = render_index(build([_for_year(2026), _for_year(2025, rate="0.04")]))
     assert _view_of(page)["future_note_ru"] == (
-        "Ставки на следующий год маслихаты принимают до 1 декабря. "
-        "Пока эта дата не прошла, столбец заполнен лишь частично."
+        "Ставки на следующий год маслихаты принимают до 1 декабря, а на adilet "
+        "решения появляются позже, поэтому этот столбец заполняется постепенно."
     )
     assert "маслихаты принимают до 1 декабря" in page
 
