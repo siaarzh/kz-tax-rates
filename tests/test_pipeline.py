@@ -39,6 +39,7 @@ from build import (
     render_index,
     render_llms_txt,
 )
+from extract_rates import BASE_RATE_PERCENT
 from fetch_kato import FIELDS as KATO_CSV_FIELDS
 from fetch_kato import TYPE_CODE_LEGEND, find_workbook_url, level_of, read_sheet, to_rows
 from validate import (
@@ -134,6 +135,25 @@ def test_published_rows_match_the_currently_mapped_set_exactly() -> None:
         mapped_by_year.setdefault(year, set()).add(
             (row["kato"], round(float(row["rate"]), 4), row["source_url"])
         )
+
+    # An open-ended decision is also expected one year on, where no decision
+    # for that year and district is mapped and the year has a base on record.
+    extracted = json.loads((REPO_ROOT / "data" / "extracted-rates.json").read_text("utf-8"))
+    open_ended = {row["document_id"] for row in extracted["rows"] if row.get("open_ended")}
+    stated = {
+        (row["kato"], int(row["year"])) for row in mapped["rows"] if row["outcome"] == "mapped"
+    }
+    for row in mapped["rows"]:
+        following = int(row["year"]) + 1
+        if (
+            row["outcome"] == "mapped"
+            and row["document_id"] in open_ended
+            and (row["kato"], following) not in stated
+            and following in BASE_RATE_PERCENT
+        ):
+            mapped_by_year.setdefault(str(following), set()).add(
+                (row["kato"], round(float(row["rate"]), 4), row["source_url"])
+            )
 
     published_by_year: dict[str, set[tuple[str, float, str]]] = {}
     with RATES_CSV.open(encoding="utf-8", newline="") as handle:
@@ -562,7 +582,8 @@ def test_a_future_year_says_the_column_is_only_partly_filled(
     page = render_index(build([_for_year(2026), _for_year(2025, rate="0.04")]))
     assert _view_of(page)["future_note_ru"] == (
         "Ставки на следующий год маслихаты принимают до 1 декабря, а на adilet "
-        "решения появляются позже, поэтому этот столбец заполняется постепенно."
+        "решения появляются позже, поэтому этот столбец заполняется постепенно. "
+        "Если в решении нет срока действия, его ставка показана и на следующий год."
     )
     assert "маслихаты принимают до 1 декабря" in page
 
@@ -1189,6 +1210,74 @@ def test_the_kazakh_citation_is_the_act_page_and_still_needs_the_kazakh_file() -
     )
     with pytest.raises(SystemExit, match="no kazakh_pdf_url"):
         publish_rates._required_kazakh_url(entry, {})
+
+
+def _publish_from(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    mapped: list[dict[str, Any]],
+    extracted: list[dict[str, Any]],
+) -> list[dict[str, str]]:
+    (tmp_path / "mapped.json").write_text(json.dumps({"rows": mapped}), encoding="utf-8")
+    (tmp_path / "extracted.json").write_text(
+        json.dumps({"extraction_method": "deterministic-readers", "rows": extracted}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(publish_rates, "MAPPED_RATES_JSON", tmp_path / "mapped.json")
+    monkeypatch.setattr(publish_rates, "EXTRACTED_RATES_JSON", tmp_path / "extracted.json")
+    return publish_rates.rows_from_mapped()
+
+
+def _real_open_ended_pair() -> tuple[dict[str, Any], dict[str, Any]]:
+    """A real mapped row and its extraction, read from data/, never typed."""
+    extracted = json.loads((REPO_ROOT / "data" / "extracted-rates.json").read_text("utf-8"))
+    by_id = {row["document_id"]: row for row in extracted["rows"]}
+    mapped = json.loads(MAPPED_RATES_JSON.read_text(encoding="utf-8"))["rows"]
+    entry = next(
+        row
+        for row in mapped
+        if row["outcome"] == "mapped"
+        and by_id[row["document_id"]].get("open_ended") is True
+        and row["year"] + 1 in BASE_RATE_PERCENT
+    )
+    return entry, by_id[entry["document_id"]]
+
+
+def test_a_decision_with_no_end_is_published_for_the_next_year_too(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    entry, extraction = _real_open_ended_pair()
+    rows = _publish_from(tmp_path, monkeypatch, [entry], [extraction])
+    assert [row["valid_from"][:4] for row in rows] == [str(entry["year"]), str(entry["year"] + 1)]
+    assert rows[1]["valid_to"] == f"{entry['year'] + 1}-12-31"
+    for field in ("rate", "decision_ref", "source_url", "kazakh_source_url", "kato"):
+        assert rows[0][field] == rows[1][field]
+
+
+def test_a_missing_open_ended_reading_carries_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    entry, extraction = _real_open_ended_pair()
+    del extraction["open_ended"]
+    assert len(_publish_from(tmp_path, monkeypatch, [entry], [extraction])) == 1
+
+
+def test_a_decision_for_the_next_year_wins_over_a_carried_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    entry, extraction = _real_open_ended_pair()
+    successor = {**entry, "year": entry["year"] + 1, "source_url": entry["source_url"] + "NEXT"}
+    rows = _publish_from(tmp_path, monkeypatch, [entry, successor], [extraction])
+    assert [row["source_url"] for row in rows] == [entry["source_url"], successor["source_url"]]
+
+
+def test_a_decision_is_never_carried_into_a_year_with_no_base_on_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    entry, extraction = _real_open_ended_pair()
+    last = max(BASE_RATE_PERCENT)
+    rows = _publish_from(tmp_path, monkeypatch, [{**entry, "year": last}], [extraction])
+    assert [row["valid_from"][:4] for row in rows] == [str(last)]
 
 
 def test_publish_rates_is_byte_stable_on_an_unchanged_rerun(tmp_path: Path) -> None:

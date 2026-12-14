@@ -158,48 +158,81 @@ def _required_kazakh_url(entry: dict[str, Any], urls: dict[str, str]) -> str:
     return f"{BASE_URL}/kaz/docs/{document_id}"
 
 
+def open_ended_documents() -> set[str]:
+    """Document ids whose text sets a rate with no end, read by `extract_rates.states_an_end`.
+
+    A row whose extraction carries no `open_ended` field is not open-ended: a
+    reading that is missing never carries a rate into another year.
+    """
+    payload = json.loads(EXTRACTED_RATES_JSON.read_text(encoding="utf-8"))
+    return {
+        str(entry["document_id"])
+        for entry in payload.get("rows", [])
+        if entry.get("open_ended") is True
+    }
+
+
+def _row(
+    entry: dict[str, Any],
+    year: int,
+    names: dict[str, tuple[str, str]],
+    version: str,
+    method: str,
+    kazakh: dict[str, str],
+) -> dict[str, str]:
+    kato = str(entry["kato"])
+    base_percent = BASE_RATE_PERCENT.get(year)
+    if base_percent is None:
+        raise SystemExit(
+            f"no statutory base rate on record for {year} (extract_rates.BASE_RATE_PERCENT)"
+        )
+
+    fallback_ru, fallback_kk = names.get(kato, ("", ""))
+    name_ru = entry.get("name_ru") or fallback_ru
+    name_kk = entry.get("name_kk") or fallback_kk
+    if not name_ru or not name_kk:
+        raise SystemExit(f"{kato}: no name available from mapped-rates.json or {KATO_CSV.name}")
+
+    return {
+        "kato": kato,
+        "kato_version": version,
+        "name_ru": name_ru,
+        "name_kk": name_kk,
+        "rate": fraction_text(float(entry["rate"])),
+        "base_rate": fraction_text(base_percent / 100),
+        "valid_from": f"{year}-01-01",
+        "valid_to": f"{year}-12-31",
+        "decision_ref": _required_citation_field(entry, "decision_ref"),
+        "source_url": _required_citation_field(entry, "source_url"),
+        "kazakh_source_url": _required_kazakh_url(entry, kazakh),
+        "extraction_method": method,
+    }
+
+
 def rows_from_mapped() -> list[dict[str, str]]:
     mapped_payload = json.loads(MAPPED_RATES_JSON.read_text(encoding="utf-8"))
     names = kato_names()
     version = kato_version()
     method = extraction_method()
     kazakh = kazakh_urls()
+    open_ended = open_ended_documents()
 
-    rows: list[dict[str, str]] = []
-    for entry in mapped_payload["rows"]:
-        if entry.get("outcome") != MAPPED_OUTCOME:
-            continue
+    mapped = [entry for entry in mapped_payload["rows"] if entry.get("outcome") == MAPPED_OUTCOME]
+    rows = [_row(entry, int(entry["year"]), names, version, method, kazakh) for entry in mapped]
 
-        kato = str(entry["kato"])
-        year = int(entry["year"])
-        base_percent = BASE_RATE_PERCENT.get(year)
-        if base_percent is None:
-            raise SystemExit(
-                f"no statutory base rate on record for {year} (extract_rates.BASE_RATE_PERCENT)"
-            )
-
-        fallback_ru, fallback_kk = names.get(kato, ("", ""))
-        name_ru = entry.get("name_ru") or fallback_ru
-        name_kk = entry.get("name_kk") or fallback_kk
-        if not name_ru or not name_kk:
-            raise SystemExit(f"{kato}: no name available from mapped-rates.json or {KATO_CSV.name}")
-
-        rows.append(
-            {
-                "kato": kato,
-                "kato_version": version,
-                "name_ru": name_ru,
-                "name_kk": name_kk,
-                "rate": fraction_text(float(entry["rate"])),
-                "base_rate": fraction_text(base_percent / 100),
-                "valid_from": f"{year}-01-01",
-                "valid_to": f"{year}-12-31",
-                "decision_ref": _required_citation_field(entry, "decision_ref"),
-                "source_url": _required_citation_field(entry, "source_url"),
-                "kazakh_source_url": _required_kazakh_url(entry, kazakh),
-                "extraction_method": method,
-            }
-        )
+    # A decision with no end stays in force into the next year, unless a
+    # decision for that year and district exists, and never into a year with
+    # no statutory base on record. See
+    # .claude/decisions/rates/a-decision-with-no-end-date-also-shows-as-next-years-rate.md
+    stated = {(str(entry["kato"]), int(entry["year"])) for entry in mapped}
+    for entry in mapped:
+        following = int(entry["year"]) + 1
+        if (
+            str(entry["document_id"]) in open_ended
+            and (str(entry["kato"]), following) not in stated
+            and following in BASE_RATE_PERCENT
+        ):
+            rows.append(_row(entry, following, names, version, method, kazakh))
 
     # Sorted on the primary key (SPEC.md §4), so a rerun with nothing changed
     # upstream writes the same bytes.

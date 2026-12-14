@@ -45,6 +45,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Астаны от 28 ноября 2025 года № 349/46-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -93,6 +94,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кокшетауского городского маслихата Акмолинской области от 28 ноября 2025 года № С-26/2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -141,6 +143,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Степногорского городского маслихата Акмолинской области от 25 ноября 2025 года № 8С-26/5",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -189,6 +192,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Аккольского районного маслихата Акмолинской области от 20 ноября 2025 года № С",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -237,6 +241,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Аршалынского районного маслихата Акмолинской области от 21 ноября 2025 года № 43/2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -285,6 +290,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Атбасарского районного маслихата Акмолинской области от 24 ноября 2025 года № 8С",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -333,6 +339,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Астраханского районного маслихата Акмолинской области от 24 октября 2025 года № 8С-43-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -381,6 +388,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Буландынского районного маслихата Акмолинской области от 24 ноября 2025 года № 8С-34/11",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -429,6 +437,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Егиндыкольского районного маслихата Акмолинской области от 18 ноября 2025 года № 8С34-4",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -477,6 +486,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Ерейментауского районного маслихата Акмолинской области от 13 ноября 2025 года № 8С-46/9-25",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -525,6 +535,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Биржан сал Акмолинской области от 13 ноября 2025 года № С-27/3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -573,6 +584,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Есильского районного маслихата Акмолинской области от 27 ноября 2025 года № 8С-40/3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -621,6 +633,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жаркаинского районного маслихата Акмолинской области от 11 ноября 2025 года № 8С-59/3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -669,6 +682,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Зерендинского районного маслихата Акмолинской области от 24 ноября 2025 года № 36-276",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -717,6 +731,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Коргалжынского районного маслихата Акмолинской области от 20 ноября 2025 года № 1/38",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -765,6 +780,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сандыктауского районного маслихата Акмолинской области от 26 ноября 2025 года № 25/3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -813,6 +829,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Целиноградского районного маслихата Акмолинской области от 28 ноября 2025 года № 410/54-8",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -861,6 +878,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Шортандинского района Акмолинской области от 21 ноября 2025 года № 8С- 44/3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -909,6 +927,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Бурабайского районного маслихата Акмолинской области от 29 октября 2025 года № 8С-36/2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -957,6 +976,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Косшы Акмолинской области от 12 ноября 2025 года № 206",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1005,6 +1025,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Актобе Актюбинской области от 18 ноября 2025 года № 356",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -1053,6 +1074,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Айтекебийского районного маслихата Актюбинской области от 3 ноября 2025 года № 406",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1101,6 +1123,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Алгинского районного маслихата Актюбинской области от 28 ноября 2025 года № 349",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1149,6 +1172,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Байганинского районного маслихата Актюбинской области от 7 ноября 2025 года № 324",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1197,6 +1221,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Иргизского районного маслихата Актюбинской области от 4 ноября 2025 года № 267",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1245,6 +1270,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Каргалинского районного маслихата Актюбинской области от 30 сентября 2025 года № 378",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1293,6 +1319,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кобдинского районного маслихата Актюбинской области от 11 ноября 2025 года № 395",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -1341,6 +1368,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мартукского районного маслихата Актюбинской области от 20 ноября 2025 года № 266",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -1389,6 +1417,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мугалжарского районного маслихата Актюбинской области от 30 октября 2025 года № 452",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1437,6 +1466,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Темирского районного маслихата Актюбинской области от 12 ноября 2025 года № 382",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1485,6 +1515,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Уилского районного маслихата Актюбинской области от 6 ноября 2025 года № 280",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1533,6 +1564,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Хромтауского районного маслихата Актюбинской области от 12 ноября 2025 года № 403",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1581,6 +1613,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Шалкарского районного маслихата Актюбинской области от 12 ноября 2025 года № 534",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1629,6 +1662,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Қонаев Алматинской области от 27 ноября 2025 года № 54- 177",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1677,6 +1711,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жамбылского районного маслихата Алматинской области от 26 ноября 2025 года № 40-184",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1725,6 +1760,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Енбекшиказахского районного маслихата Алматинской области от 28 ноября 2025 года № 50-225",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -1773,6 +1809,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Илийского районного маслихата Алматинской области от 28 ноября 2025 года № 52-172",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1821,6 +1858,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Карасайского районного маслихата Алматинской области от 26 ноября 2025 года № 45-3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -1869,6 +1907,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Талгарского районного маслихата Алматинской области от 28 ноября 2025 года № 50-204",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -1917,6 +1956,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Уйгурского районного маслихата Алматинской области от 27 ноября 2025 года № 8-51-237",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -1965,6 +2005,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Алатау Алматинской области от 27 ноября 2025 года № 24- 65",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -2013,6 +2054,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Шымкент от 28 ноября 2025 года № 30/271-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2061,6 +2103,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Семей области Абай от 26 ноября 2025 года № 51/272-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2109,6 +2152,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Курчатовского городского маслихата области Абай от 25 ноября 2025 года № 33/213-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2157,6 +2201,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Аксуат области Абай от 28 ноября 2025 года № 35/2-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2205,6 +2250,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Абайского районного маслихата области Абай от 26 ноября 2025 года № 33/3- VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2253,6 +2299,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Аягозского районного маслихата области Абай от 26 ноября 2025 года № 30/ 522-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2301,6 +2348,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Бескарагайского районного маслихата области Абай от 25 ноября 2025 года № 34/5-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2349,6 +2397,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Бородулихинского районного маслихата области Абай от 24 ноября 2025 года № 38-2-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2397,6 +2446,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жарминского районного маслихата области Абай от 27 ноября 2025 года № 31/524-VIІІ",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2445,6 +2495,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кокпектинского районного маслихата области Абай от 25 ноября 2025 года № 34-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2493,6 +2544,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Мақаншы области Абай от 28 ноября 2025 года № 28-198/ VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2541,6 +2593,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Жаңасемей области Абай от 27 ноября 2025 года № 22/251- VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2589,6 +2642,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Таразского городского маслихата Жамбылской области от 31 октября 2025 года № 33-4",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2637,6 +2691,7 @@
       "year": 2026,
       "year_source": "retroactive-effect",
       "decision_ref": "Решение Байзакского районного маслихата Жамбылской области от 27 ноября 2025 года № 53-3",
+      "open_ended": true,
       "in_force_from": null,
       "outcome": "confirmed",
       "rate": 0.02
@@ -2685,6 +2740,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жамбылского районного маслихата Жамбылской области от 28 ноября 2025 года № 46-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2733,6 +2789,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кордайского районного маслихата Жамбылской области от 12 ноября 2025 года № 51-4",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2781,6 +2838,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Меркенского районного маслихата Жамбылской области от 27 ноября 2025 года № 49-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2829,6 +2887,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мойынкумского районного маслихата Жамбылской области от 28 ноября 2025 года № 44-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2877,6 +2936,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Т. Рыскулова Жамбылской области от 26 ноября 2025 года № 41-5",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2925,6 +2985,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сарысуского районного маслихата Жамбылской области от 11 ноября 2025 года № 45-4",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -2973,6 +3034,7 @@
       "year": 2026,
       "year_source": "retroactive-effect",
       "decision_ref": "Решение Таласского районного маслихата Жамбылской области от 24 ноября 2025 года № 47-2",
+      "open_ended": true,
       "in_force_from": null,
       "outcome": "confirmed",
       "rate": 0.02
@@ -3021,6 +3083,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Шуского районного маслихата Жамбылской области от 28 ноября 2025 года № 46-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3069,6 +3132,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жезказганского городского маслихата области Ұлытау от 27 ноября 2025 года № 36/207",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3117,6 +3181,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сатпаевского городского маслихата области Ұлытау от 25 ноября 2025 года № 228",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3165,6 +3230,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Каражалского городского маслихата области Ұлытау от 27 ноября 2025 года № 319",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3213,6 +3279,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Талдыкорган области Жетісу от 25 ноября 2025 года № 46- 254",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3261,6 +3328,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Текели области Жетісу от 19 ноября 2025 года № 37-154",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3309,6 +3377,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Аксуского районного маслихата области Жетісу от 26 ноября 2025 года № 61- 259",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3357,6 +3426,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Алакольского районного маслихата области Жетісу от 26 ноября 2025 года № 55-2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3405,6 +3475,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Ескельдинского районного маслихата области Жетісу от 1 декабря 2025 года № 54-156",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3453,6 +3524,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Каратальского районного маслихата области Жетісу от 21 ноября 2025 года № 49-133",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3501,6 +3573,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кербулакского районного маслихата области Жетісу от 24 ноября 2025 года № 30-227",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3549,6 +3622,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Коксуского районного маслихата области Жетісу от 24 ноября 2025 года № 49",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3597,6 +3671,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Панфиловского районного маслихата области Жетісу от 25 ноября 2025 года № 8-50-221",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3645,6 +3720,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сарканского районного маслихата области Жетісу от 1 декабря 2025 года № 49-191",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -3693,6 +3769,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Карагандинского городского маслихата от 28 ноября 2025 года № 318",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3741,6 +3818,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Темиртауского городского маслихата Карагандинской области от 27 ноября 2025 года № 36/4",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3789,6 +3867,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Балхашского городского маслихата Карагандинской области от 28 ноября 2025 года № 25/205",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3837,6 +3916,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Саранского городского маслихата Карагандинской области от 25 ноября 2025 года № 252",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3885,6 +3965,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Шахтинского городского маслихата Карагандинской области от 26 ноября 2025 года № 458/24",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3933,6 +4014,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Абайского районного маслихата Карагандинской области от 27 ноября 2025 года № 41/376",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -3981,6 +4063,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Актогайского районного маслихата Карагандинской области от 27 ноября 2025 года № 335",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4029,6 +4112,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Бухар-Жырауского районного маслихата Карагандинской области от 28 ноября 2025 года № 38/07",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4077,6 +4161,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Каркаралинского районного маслихата Карагандинской области от 28 ноября 2025 года № VIII-42/327",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4125,6 +4210,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Нуринского районного маслихата Карагандинской области от 21 ноября 2025 года № 188",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4173,6 +4259,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Осакаровского районного маслихата Карагандинской области от 28 ноября 2025 года № 40/407",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4221,6 +4308,7 @@
       "year": 2026,
       "year_source": "retroactive-effect",
       "decision_ref": "Решение Шетского районного маслихата Карагандинской области от 21 ноября 2025 года № 27/239",
+      "open_ended": true,
       "in_force_from": null,
       "outcome": "confirmed",
       "rate": 0.02
@@ -4269,6 +4357,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Приозерского городского маслихата Карагандинской области от 28 ноября 2025 года № 34/255",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4317,6 +4406,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кызылординского городского маслихата от 27 ноября 2025 года № 309-44/3",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4365,6 +4455,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Казалинского районного маслихата Кызылординской области от 24 ноября 2025 года № 480",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4413,6 +4504,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кармакшинского районного маслихата Кызылординской области от 28 ноября 2025 года № 334",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4461,6 +4553,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жанакорганского районного маслихата Кызылординской области от 26 октября 2025 года № 441",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4509,6 +4602,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сырдарьинского районного маслихата Кызылординской области от 20 ноября 2025 года № 216",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4557,6 +4651,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Актауского городского маслихата Мангистауской области от 28 ноября 2025 года № 26/167",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4605,6 +4700,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жанаозенского городского маслихата Мангистауской области от 19 ноября 2025 года № 32/281",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4653,6 +4749,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Бейнеуского районного маслихата Мангистауской области от 24 ноября 2025 года № 35/268",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4701,6 +4798,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Каракиянского районного маслихата Мангистауской области от 21 ноября 2025 года № 31/262",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4749,6 +4847,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мангистауского районного маслихата Мангистауской области от 18 декабря 2025 года № 24/190",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4797,6 +4896,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Тупкараганского районного маслихата Мангистауской области от 28 ноября 2025 года № 35/169",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -4845,6 +4945,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мунайлинского районного маслихата Мангистауской области от 27 ноября 2025 года № 37/210",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4893,6 +4994,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Костаная Костанайской области от 24 ноября 2025 года № 200",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4941,6 +5043,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Рудного Костанайской области от 27 ноября 2025 года № 249",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -4989,6 +5092,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Лисаковска Костанайской области от 20 ноября 2025 года № 200",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5037,6 +5141,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Аулиекольского района Костанайской области от 17 ноября 2025 года № 389",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5085,6 +5190,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Житикаринского района Костанайской области от 17 ноября 2025 года № 343",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5133,6 +5239,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Костанайского района Костанайской области от 19 ноября 2025 года № 309",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5181,6 +5288,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата Сарыкольского района Костанайской области от 19 ноября 2025 года № 359",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5229,6 +5337,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Павлодарского городского маслихата Павлодарской области от 28 ноября 2025 года № 273/32",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5277,6 +5386,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Аксуского городского маслихата Павлодарской области от 28 ноября 2025 года № 241/42",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5325,6 +5435,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Экибастузского городского маслихата Павлодарской области от 28 ноября 2025 года № 289/37",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5373,6 +5484,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Баянаульского районного маслихата Павлодарской области от 27 ноября 2025 года № 368/39",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5421,6 +5533,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Железинского районного маслихата Павлодарской области от 28 ноября 2025 года № 205/8",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5469,6 +5582,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Иртышского районного маслихата Павлодарской области от 27 ноября 2025 года № 143-42-8",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5517,6 +5631,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Тереңкөл Павлодарской области от 26 ноября 2025 года № 2",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5565,6 +5680,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Аққулы Павлодарской области от 27 ноября 2025 года № 163/38",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5613,6 +5729,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Майского районного маслихата Павлодарской области от 28 ноября 2025 года № 1/33",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5661,6 +5778,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Павлодарского районного маслихата Павлодарской области от 28 ноября 2025 года № 38/320",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5709,6 +5827,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Успенского районного маслихата Павлодарской области от 27 ноября 2025 года № 200/42",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5757,6 +5876,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Щербактинского районного маслихата Павлодарской области от 28 ноября 2025 года № 147/50",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5805,6 +5925,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение очередной XXXVIII сессии маслихата города Алматы VIII созыва от 28 ноября 2025 года № 256",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5853,6 +5974,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Петропавловского городского маслихата Северо-Казахстанской области от 28 ноября 2025 года № 5/29",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5901,6 +6023,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата Аккайынского района Северо-Казахстанской области от 17 октября 2025 года № 28-12",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5949,6 +6072,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Айыртауского районного маслихата Северо-Казахстанской области от 27 ноября 2025 года № 8-34-11",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -5997,6 +6121,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Акжарского районного маслихата Северо-Казахстанской области от 27 ноября 2025 года № 33-1",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6045,6 +6170,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата района имени Габита Мусрепова Северо-Казахстанской области от 25 ноября 2025 года № 33-2",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6093,6 +6219,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Есильского района Северо-Казахстанской области от 28 ноября 2025 года № 35/529",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6141,6 +6268,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Жамбылского района Северо-Казахстанской области от 1 декабря 2025 года № 34/2",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6189,6 +6317,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Кызылжарского районного маслихата Северо-Казахстанской области от 26 ноября 2025 года № 27/3",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6237,6 +6366,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата района Магжана Жумабаева Северо-Казахстанской области от 1 декабря 2025 года № 33-1",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6285,6 +6415,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Мамлютского района Северо-Казахстанской области от 28 ноября 2025 года № 48/2",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6333,6 +6464,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение маслихата Тайыншинского района Северо-Казахстанской области от 6 ноября 2025 года № 394/27",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6381,6 +6513,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Тимирязевского районного маслихата Северо-Казахстанской области от 1 декабря 2025 года № 30/2",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6429,6 +6562,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Уалихановского районного маслихата Северо-Казахстанской области от 18 ноября 2025 года № 3-34",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -6477,6 +6611,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата города Атырау Атырауской области от 4 ноября 2025 года № 190",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6525,6 +6660,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жылыойского районного маслихата Атырауской области от 28 ноября 2025 года № 38-1",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6573,6 +6709,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Махамбетского районного маслихата Атырауской области от 21 ноября 2025 года № 237",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6621,6 +6758,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Исатайского районного маслихата Атырауской области от 26 ноября 2025 года № 203-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6669,6 +6807,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Кызылкогинского районного маслихата Атырауской области от 27 ноября 2025 года № 35-2",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6717,6 +6856,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Индерского районного маслихата Атырауской области от 27 ноября 2025 года № 186-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6765,6 +6905,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Макатского районного маслихата Атырауской области от 24 ноября 2025 года № 189-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6813,6 +6954,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Курмангазинского районного маслихата Атырауской области от 24 ноября 2025 года № 242-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6861,6 +7003,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Арысского городского маслихата Туркестанской области от 6 ноября 2025 года № 38/216-VІІІ",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6909,6 +7052,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Кентауского городского маслихата Туркестанской области от 27 ноября 2025 года № 221",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -6957,6 +7101,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Байдибекского районного маслихата Туркестанской области от 27 ноября 2025 года № 34/201",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7005,6 +7150,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мактааральского районного маслихата Туркестанской области от 28 ноября 2025 года № 32-204-VIІI",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7053,6 +7199,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сайрамского районного маслихата Туркестанской области от 28 ноября 2025 года № 33-228/VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7101,6 +7248,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сарыагашского районного маслихата Туркестанской области от 28 ноября 2025 года № 35-264-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7149,6 +7297,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Созакского районного маслихата Туркестанской области от 21 ноября 2025 года № 221",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7197,6 +7346,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Толебийского районного маслихата Туркестанской области от 9 декабря 2025 года № 30/178-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7245,6 +7395,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Тюлькубасского районного маслихата Туркестанской области от 27 ноября 2025 года № 38/1-08",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7293,6 +7444,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Шардаринского районного маслихата Туркестанской области от 28 ноября 2025 года № 43-236-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7341,6 +7493,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Сауранского районного маслихата Туркестанской области от 26 ноября 2025 года № 281",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7389,6 +7542,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Усть-Каменогорского городского маслихата Восточно-Казахстанской области от 24 октября 2025 года № 38/3-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7437,6 +7591,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Риддерского городского маслихата Восточно-Казахстанской области от 28 ноября 2025 года № 32/3-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7485,6 +7640,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Глубоковского районного маслихата Восточно-Казахстанской области от 26 ноября 2025 года № 28/3-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7533,6 +7689,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Зайсанского районного маслихата Восточно-Казахстанской области от 28 ноября 2025 года № 43/2-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7581,6 +7738,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Алтай Восточно-Казахстанской области от 25 ноября 2025 года № 34/2-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7629,6 +7787,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Катон-Карагайского районного маслихата Восточно-Казахстанской области от 28 ноября 2025 года № 31/352-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7677,6 +7836,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Курчумского районного маслихата Восточно-Казахстанской области от 28 ноября 2025 года № 45/3-VIII",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7725,6 +7885,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Тарбагатайского районного маслихата Восточно-Казахстанской области от 25 ноября 2025 года № 33/3-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7773,6 +7934,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Уланского районного маслихата Восточно-Казахстанской области от 26 ноября 2025 года № 264",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7821,6 +7983,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение Шемонаихинского районного маслихата Восточно-Казахстанской области от 26 ноября 2025 года № 41/3-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7869,6 +8032,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Самар Восточно-Казахстанской области от 25 ноября 2025 года № 25-2/VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7917,6 +8081,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Үлкен Нарын Восточно-Казахстанской области от 28 ноября 2025 года № 17/184-VIІI",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -7965,6 +8130,7 @@
       "year": 2026,
       "year_source": "in-force-date",
       "decision_ref": "Решение маслихата района Марқакөл Восточно-Казахстанской области от 27 ноября 2025 года № 32/2-VIII",
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -8013,6 +8179,7 @@
       "year": 2026,
       "year_source": "tax-period",
       "decision_ref": "Решение Уральского городского маслихата Западно-Казахстанской области от 28 ноября 2025 года № 24-9",
+      "open_ended": false,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -8061,6 +8228,7 @@
       "year": 2027,
       "year_source": "in-force-date",
       "decision_ref": "Решение Жаксынского районного маслихата Акмолинской области от 10 июля 2026 года № 8С-57-2",
+      "open_ended": true,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -8109,6 +8277,7 @@
       "year": 2027,
       "year_source": "in-force-date",
       "decision_ref": "Решение Мангистауского районного маслихата Мангистауской области от 5 августа 2026 года № 31/232",
+      "open_ended": true,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -8157,6 +8326,7 @@
       "year": 2027,
       "year_source": "tax-period",
       "decision_ref": "Решение Джангельдинского районного маслихата Костанайской области от 28 августа 2026 года № 221",
+      "open_ended": false,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.02
@@ -8205,6 +8375,7 @@
       "year": 2027,
       "year_source": "in-force-date",
       "decision_ref": "Решение Житикаринского районного маслихата Костанайской области от 12 октября 2026 года № 485",
+      "open_ended": true,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -8253,6 +8424,7 @@
       "year": 2027,
       "year_source": "in-force-date",
       "decision_ref": "Решение Карабалыкского районного маслихата Костанайской области от 25 августа 2026 года № 288",
+      "open_ended": true,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.025
@@ -8301,6 +8473,7 @@
       "year": 2027,
       "year_source": "tax-period",
       "decision_ref": "Решение Федоровского районного маслихата Костанайской области от 12 октября 2026 года № 281",
+      "open_ended": false,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -8349,6 +8522,7 @@
       "year": 2027,
       "year_source": "in-force-date",
       "decision_ref": "Решение Успенского районного маслихата Павлодарской области от 18 сентября 2026 года № 255/56",
+      "open_ended": true,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -8397,6 +8571,7 @@
       "year": 2027,
       "year_source": "tax-period",
       "decision_ref": "Решение Кызылжарского районного маслихата Северо-Казахстанской области от 13 октября 2026 года № 35/2",
+      "open_ended": false,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.03

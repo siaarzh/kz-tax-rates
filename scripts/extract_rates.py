@@ -819,6 +819,30 @@ def read_year(text: str) -> int | None:
     return found.pop() if len(found) == 1 else None
 
 
+# Any wording that bounds the period. Deliberately wider than what the corpus
+# uses (measured 2026-12-14: none of the 152 start-date-only decisions matches),
+# because a false "stated" only withholds a carried row, while a false "open"
+# publishes a rate for a year the decision does not cover.
+END_PATTERNS = (
+    *YEAR_PATTERNS,
+    r"31 декабря",
+    r"31\.12\.",
+    r"\b(?:по|до)\s+\d{1,2}[ .]\S+[ .]\d{4}",
+    r"\b\d{4}\s*[-–]\s*\d{4}\s*год",
+)
+
+
+def states_an_end(text: str) -> bool:
+    """Whether the decision's own words bound the period it sets a rate for.
+
+    A decision that only says when it enters into force stays in force until
+    a council changes it, and is published for the next year as well
+    (`rates/a-decision-with-no-end-date-also-shows-as-next-years-rate.md`).
+    """
+    own_words = QUOTED_ACT_TITLE.sub(" ", text)
+    return any(re.search(pattern, own_words) for pattern in END_PATTERNS)
+
+
 # The title of another act, quoted where this one amends or repeals it. Its year
 # is the old act's: G26NN00011M (2026-12-08) removes «в 2026 году» from its
 # parent and was read as a 2026 decision from the very title it rewrites.
@@ -1047,6 +1071,10 @@ def classify(
         "year": year,
         "year_source": year_source,
         "decision_ref": read_decision_ref(text),
+        # Only a year read from a start date can be open-ended; a stated tax
+        # period is closed by definition.
+        "open_ended": year_source in ("in-force-date", "retroactive-effect")
+        and not states_an_end(text),
         "in_force_from": read_in_force(text),
     }
 
