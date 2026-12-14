@@ -115,7 +115,7 @@ def test_the_classifier_keeps_every_document_the_phrase_search_found() -> None:
         (REPO_ROOT / "data" / "discovered-decisions.json").read_text(encoding="utf-8")
     )["documents"]
     assert documents
-    assert all(classify_title(entry["title"], 2026) == "rate-decision" for entry in documents)
+    assert all(classify_title(entry["title"]) == "rate-decision" for entry in documents)
 
 
 def test_a_repeal_is_not_counted_as_a_rate_decision() -> None:
@@ -124,12 +124,93 @@ def test_a_repeal_is_not_counted_as_a_rate_decision() -> None:
         "О признании утратившим силу решение маслихата "
         '"О понижении размера ставки налогов в 2026 году"'
     )
-    assert classify_title(title, 2026) == "repeal"
+    assert classify_title(title) == "repeal"
 
 
 def test_an_ordinary_decision_is_unclassified_rather_than_forced() -> None:
-    assert classify_title("О бюджете сельского округа на 2026-2028 годы", 2026) == "other"
+    assert classify_title("О бюджете сельского округа на 2026-2028 годы") == "other"
 
 
-def test_a_rate_decision_for_another_year_is_not_counted() -> None:
-    assert classify_title("О понижении размера ставки налогов в 2025 году", 2026) == "other"
+# Real titles from the 2026-12-12 enumeration, every one filed as "other" by
+# the rule that demanded the newest swept year in the title.
+NEXT_YEAR_TITLE = (  # G26SH00352M
+    "О понижении размера ставки налогов при применении специального налогового режима "
+    "на основе упрощенной декларации на 2027 год в Кызылжарском районе"
+)
+YEARLESS_TITLE = (  # G26ME31232M
+    "О понижении размера ставки налога при применении специального налогового режима "
+    "на основе упрощенной декларации в Мангистауском районе"
+)
+AMENDMENT_TITLE = (  # G26NN00011M
+    "О внесении изменений в решение Костанайского районного маслихата от 19 ноября 2025 "
+    'года № 309 "О понижении размера ставки налогов в 2026 году при применении '
+    'специального налогового режима на основе упрощенной декларации"'
+)
+SNIZHENIE_TITLE = (  # G25UH00373M
+    "О снижении ставки налога по специальному налоговому режиму на основе упрощҰнной "
+    "декларации в Ордабасинском районе."
+)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        NEXT_YEAR_TITLE,
+        YEARLESS_TITLE,
+        AMENDMENT_TITLE,
+        SNIZHENIE_TITLE,
+        "О понижении размера ставки",
+    ],
+)
+def test_a_rate_decision_counts_whatever_year_its_title_names_or_omits(title: str) -> None:
+    assert classify_title(title) == "rate-decision"
+
+
+def test_a_rate_decision_for_an_earlier_year_still_counts() -> None:
+    """The year is the extractor's question, read from the text, never the title's."""
+    assert classify_title("О понижении размера ставки налогов в 2025 году") == "rate-decision"
+
+
+def _document(document_id: str, title: str) -> dict[str, Any]:
+    return {"document_id": document_id, "title": title, "kind": classify_title(title)}
+
+
+def test_the_watch_lists_a_rate_decision_no_part_of_the_pipeline_has_seen() -> None:
+    documents = {
+        "NEW": _document("NEW", NEXT_YEAR_TITLE),
+        "EXTRACTED": _document("EXTRACTED", YEARLESS_TITLE),
+        "LASTWEEK": _document("LASTWEEK", SNIZHENIE_TITLE),
+        "BUDGET": _document("BUDGET", "О бюджете сельского округа на 2026-2028 годы"),
+    }
+    previous = [
+        {"document_id": "LASTWEEK", "title": SNIZHENIE_TITLE, "kind": "rate-decision"},
+        {"document_id": "NEW", "title": NEXT_YEAR_TITLE, "kind": "other"},
+    ]
+    diff = enumerate_decisions.watch_diff(documents, previous, known={"EXTRACTED"})
+    assert diff["new_rate_decisions"] == ["NEW"]
+
+
+def test_the_watch_lists_a_known_decision_whose_title_changed() -> None:
+    amended = YEARLESS_TITLE
+    documents = {"PARENT": _document("PARENT", amended)}
+    previous = [{"document_id": "PARENT", "title": NEXT_YEAR_TITLE, "kind": "rate-decision"}]
+    diff = enumerate_decisions.watch_diff(documents, previous, known={"PARENT"})
+    assert diff == {
+        "known_to_pipeline": 1,
+        "previous_enumerated": 1,
+        "new_rate_decisions": [],
+        "retitled": ["PARENT"],
+    }
+
+
+def test_the_pipeline_already_knows_the_documents_it_extracted_and_queued() -> None:
+    known = enumerate_decisions.known_documents()
+    extracted = json.loads((REPO_ROOT / "data" / "extracted-rates.json").read_text("utf-8"))
+    queued = json.loads((REPO_ROOT / "data" / "extraction-queue.json").read_text("utf-8"))
+    assert {row["document_id"] for row in extracted["rows"]} <= known
+    assert {row["document_id"] for row in queued["pending"]} <= known
+
+
+def test_known_documents_refuses_when_a_source_is_missing(tmp_path: Any) -> None:
+    with pytest.raises(FileNotFoundError):
+        enumerate_decisions.known_documents(tmp_path)

@@ -449,6 +449,22 @@ def test_a_meeting_date_is_not_read_as_the_tax_year() -> None:
     assert read_year("вводится в действие с 1 января 2026 года.") is None
 
 
+def test_an_amendment_does_not_take_its_year_from_the_title_it_quotes() -> None:
+    """G26NN00011M, verbatim but shortened: it removes «в 2026 году» from its parent."""
+    text = (
+        "Внести в решение Костанайского районного маслихата от 19 ноября 2025 года № 309 "
+        '"О понижении размера ставки налогов в 2026 году при применении специального '
+        'налогового режима" следующие изменения: заголовок изложить в новой редакции '
+        '"О понижении размера ставки налогов при применении специального налогового режима".'
+    )
+    assert read_year(text) is None
+
+
+def test_a_quoted_new_paragraph_still_states_its_year() -> None:
+    """Only a quoted act TITLE is another act's words; a quoted new paragraph is this act's."""
+    assert read_year('пункт 1 изложить: "1. Понизить в 2027 году размер ставки."') == 2027
+
+
 def test_the_origin_check_actually_fires_on_a_document_phrased_like_these() -> None:
     """The guard that was inert, made to go red on the fixture that exposed it.
 
@@ -991,6 +1007,73 @@ def test_a_cached_file_that_does_not_match_its_hash_is_refetched(  # type: ignor
     url, payload = extract_rates.cached_document("TEST123")
     assert payload == b"%PDF fresh"
     assert (tmp_path / "TEST123.rus.pdf").read_bytes() == b"%PDF fresh"
+
+
+def _cache_one(tmp_path: Path, url: str) -> bytes:
+    payload = b"%PDF the 2025 redaction"
+    (tmp_path / "TEST123.rus.pdf").write_bytes(payload)
+    (tmp_path / "TEST123.rus.json").write_text(
+        json.dumps({"url": url, "sha256": hashlib.sha256(payload).hexdigest()}), encoding="utf-8"
+    )
+    return payload
+
+
+def test_revalidation_refetches_a_document_adilet_has_since_redacted(  # type: ignore[no-untyped-def]
+    tmp_path: Path, monkeypatch
+) -> None:
+    """G25ME24190M was repealed on 2026-08-05 and the cache served its 2025 copy."""
+    import extract_rates
+
+    monkeypatch.setattr(extract_rates, "CACHE", tmp_path)
+    _cache_one(tmp_path, "https://adilet.zan.kz/files/pdf/328/test123.18-12-2025.rus.pdf")
+    current = "https://old.adilet.zan.kz/files/pdf/264/test123.05-08-2026.rus.pdf"
+    monkeypatch.setattr(extract_rates, "pdf_url", lambda *a, **k: current)
+    monkeypatch.setattr(extract_rates, "fetch", lambda *a, **k: b"%PDF repealed")
+    url, payload = extract_rates.cached_document("TEST123", revalidate=True)
+    assert (url, payload) == (current, b"%PDF repealed")
+
+
+def test_revalidation_keeps_a_copy_whose_redaction_has_not_changed(  # type: ignore[no-untyped-def]
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Host and folder number move for reasons of their own; only the file name is compared."""
+    import extract_rates
+
+    monkeypatch.setattr(extract_rates, "CACHE", tmp_path)
+    payload = _cache_one(tmp_path, "https://adilet.zan.kz/files/pdf/328/test123.18-12-2025.rus.pdf")
+    monkeypatch.setattr(
+        extract_rates,
+        "pdf_url",
+        lambda *a, **k: "https://old.adilet.zan.kz/files/pdf/7/test123.18-12-2025.rus.pdf",
+    )
+
+    def refuse(*args: object, **kwargs: object) -> bytes:
+        raise AssertionError("an unchanged redaction must not be downloaded again")
+
+    monkeypatch.setattr(extract_rates, "fetch", refuse)
+    assert extract_rates.cached_document("TEST123", revalidate=True)[1] == payload
+
+
+def test_the_published_check_names_a_redacted_decision(  # type: ignore[no-untyped-def]
+    tmp_path: Path, monkeypatch
+) -> None:
+    import extract_rates
+
+    monkeypatch.setattr(extract_rates, "CACHE", tmp_path)
+    _cache_one(tmp_path, "https://adilet.zan.kz/files/pdf/328/test123.18-12-2025.rus.pdf")
+    monkeypatch.setattr(
+        extract_rates, "pdf_url", lambda *a, **k: "https://x/files/pdf/1/test123.05-08-2026.rus.pdf"
+    )
+    report = enumerate_decisions.stale_published(["TEST123", "NEVERSEEN"])
+    assert report["never_cached"] == ["NEVERSEEN"]
+    assert report["changed"] == [
+        "TEST123: test123.18-12-2025.rus.pdf -> test123.05-08-2026.rus.pdf"
+    ]
+
+
+def test_the_published_check_reads_every_cited_decision() -> None:
+    published = enumerate_decisions.published_documents()
+    assert published and all(re.fullmatch(r"[A-Z0-9]+", d) for d in published)
 
 
 def test_every_request_on_the_document_path_is_throttled(tmp_path: Path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
