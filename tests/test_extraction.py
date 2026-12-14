@@ -78,6 +78,7 @@ from extract_rates import (
     read_year,
     read_year_from_in_force,
     read_year_from_retroactive_effect,
+    states_an_end,
 )
 
 
@@ -458,6 +459,37 @@ def test_an_amendment_does_not_take_its_year_from_the_title_it_quotes() -> None:
         '"О понижении размера ставки налогов при применении специального налогового режима".'
     )
     assert read_year(text) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Понизить ставку по доходам за налоговый период в 2026 году.",
+        "Понизить ставку на 2026 год по Житикаринскому району.",
+        "Настоящее решение действует по 31 декабря 2026 года.",
+        "Применяется до 31.12.2026 года.",
+        "Понизить ставку на 2026-2027 годы.",
+    ],
+)
+def test_a_decision_that_bounds_its_period_states_an_end(text: str) -> None:
+    assert states_an_end(text)
+
+
+def test_a_decision_with_only_a_start_date_states_no_end() -> None:
+    """Most of the corpus: G25AAZ3494M-shaped, an in-force date and nothing else."""
+    text = (
+        "Решение маслихата от 28 ноября 2025 года № 349/46-VIII. Понизить ставку. "
+        "Настоящее решение вводится в действие с 1 января 2026 года."
+    )
+    assert not states_an_end(text)
+
+
+def test_a_quoted_parent_title_is_not_this_decisions_end() -> None:
+    text = (
+        'Внести в решение от 19 ноября 2025 года № 309 "О понижении размера ставки налогов '
+        'в 2026 году" изменения. Вводится в действие с 1 января 2027 года.'
+    )
+    assert not states_an_end(text)
 
 
 def test_a_quoted_new_paragraph_still_states_its_year() -> None:
