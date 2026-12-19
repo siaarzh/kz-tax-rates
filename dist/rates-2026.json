@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-14T11:41:29Z",
+  "generated_at": "2026-12-19T05:41:31Z",
   "kato_version": "NK RK 11-2025",
   "licence": "MIT",
   "not_tax_advice": "Not tax advice. This is a machine-readable copy of published legal facts, each row citing its primary source. It interprets nothing and does not say what you owe. Read the linked decision before relying on a rate.",
   "not_tax_advice_ru": "Не является налоговой консультацией. Это машиночитаемая копия сведений из опубликованных нормативных правовых актов; в каждой строке стоит ссылка на первоисточник. Здесь нет ни толкования норм, ни расчёта налога. Прежде чем полагаться на ставку, откройте само решение.",
   "verification": {
-    "rows": 306,
-    "machine_extracted": 306
+    "rows": 307,
+    "machine_extracted": 307
   },
   "years": {
     "2026": {
