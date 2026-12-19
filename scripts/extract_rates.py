@@ -258,6 +258,9 @@ SUPERSEDED_MARKERS = (
     "Внесены изменения",
 )
 
+# Repealed redactions the operator ruled still count; a later redaction is refused again.
+KEPT_AFTER_REPEAL = frozenset({"g25me24190m.05-08-2026.rus.pdf"})
+
 # Article 726 also establishes a SEPARATE special regime, розничный налог
 # (retail tax), whose rate councils lower with a near-identical sentence —
 # same verb ("Понизить"/"Установить снижение"), same "с X на|до Y" shape, same
@@ -1007,6 +1010,7 @@ def classify(
     year_hint: int | None = None,
     kazakh_text: str | None = None,
     kazakh_error: str | None = None,
+    kept_after_repeal: bool = False,
 ) -> dict[str, Any]:
     """Read the document four ways, check the regime a fifth, and report the result.
 
@@ -1017,6 +1021,8 @@ def classify(
     different special regime entirely.
     """
     superseded = [marker for marker in SUPERSEDED_MARKERS if marker in text]
+    if kept_after_repeal:
+        superseded = []
     sentence = rate_sentence(text)
     year = read_year(text)
     year_source: str | None = "tax-period" if year else None
@@ -1074,7 +1080,8 @@ def classify(
         # Only a year read from a start date can be open-ended; a stated tax
         # period is closed by definition.
         "open_ended": year_source in ("in-force-date", "retroactive-effect")
-        and not states_an_end(text),
+        and not states_an_end(text)
+        and not kept_after_repeal,
         "in_force_from": read_in_force(text),
     }
 
@@ -1215,7 +1222,12 @@ def extract(document_id: str, revalidate: bool = False) -> dict[str, Any]:
         "pdf_url": cite_url(url),
         "pdf_sha256": hashlib.sha256(payload).hexdigest(),
         "pdf_bytes": len(payload),
-        **classify(text, kazakh_text=kazakh_text, kazakh_error=kazakh_error),
+        **classify(
+            text,
+            kazakh_text=kazakh_text,
+            kazakh_error=kazakh_error,
+            kept_after_repeal=pdf_file_name(url) in KEPT_AFTER_REPEAL,
+        ),
     }
 
 

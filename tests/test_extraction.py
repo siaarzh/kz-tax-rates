@@ -361,6 +361,25 @@ def test_an_amended_or_repealed_document_is_refused_rather_than_read() -> None:
     assert "repealed" in result["reason"]
 
 
+def test_only_the_redaction_ruled_on_survives_its_repeal(monkeypatch: pytest.MonkeyPatch) -> None:
+    import extract_rates
+
+    kept = next(iter(extract_rates.KEPT_AFTER_REPEAL))
+    monkeypatch.setattr(extract_rates, "pdf_text", lambda payload: "Утратило силу. " + REAL)
+
+    def outcome(file_name: str) -> dict[str, object]:
+        monkeypatch.setattr(
+            extract_rates,
+            "cached_document",
+            lambda *a, **k: (f"https://adilet.zan.kz/files/pdf/1/{file_name}", b"x"),
+        )
+        return extract_rates.extract("TESTDOC")
+
+    assert "repealed" not in str(outcome(kept).get("reason"))
+    assert outcome(kept)["open_ended"] is False
+    assert "repealed" in str(outcome(kept.replace("2026", "2027"))["reason"])
+
+
 def test_a_document_with_no_rate_sentence_is_unparsed_not_guessed() -> None:
     result = classify("Решение маслихата о чем-то другом. Ставка не меняется.")
     assert result["outcome"] == UNPARSED
