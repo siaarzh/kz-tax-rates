@@ -1201,7 +1201,14 @@
       "model_rate": 0.03,
       "parser_rate": 0.03,
       "reason": "model agrees with the parser: 0.03"
+    },
+    {
+      "document_id": "G26SE00022M",
+      "outcome": "agree",
+      "model_rate": 0.03,
+      "parser_rate": 0.03,
+      "reason": "model agrees with the parser: 0.03"
     }
   ],
-  "parser_rates_fingerprint": "a653ba86135667c1b5d4ad066a6c0d60ea58548277ea0db8c8653d6f98d09c82"
+  "parser_rates_fingerprint": "5d1cf400d439cf0a46cfedb6831ee36e47657a8949a1c21b6aa4d289a36ded72"
 }

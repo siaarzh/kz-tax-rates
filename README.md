@@ -19,7 +19,7 @@ The base rate is 4% under НК РК art. 726. A local maslikhat can move it by u
 
 ## What's in it, and what isn't
 
-**162 districts** carry a published rate: 159 for 2026 and 147 for 2027. Of the 2027 rows, 7 come from decisions adopted for 2027 and 140 from 2026 decisions whose text sets no end date, which stay in force until a council changes them. There are roughly 200 that could publish a decision, so this is partial and says so: `dist/rates.json` carries its own coverage count on every build.
+**162 districts** carry a published rate: 159 for 2026 and 148 for 2027. Of the 2027 rows, 8 come from decisions adopted for 2027 and 140 from 2026 decisions whose text sets no end date, which stay in force until a council changes them. There are roughly 200 that could publish a decision, so this is partial and says so: `dist/rates.json` carries its own coverage count on every build.
 
 **A missing district is not a district paying the base rate.** It means we found no decision for it. Those two look identical in an empty row, and telling them apart is the hard part of this problem, not the easy part.
 

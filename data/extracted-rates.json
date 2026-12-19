@@ -5196,13 +5196,13 @@
       "rate": 0.03
     },
     {
-      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/608/g25nn00309m.19-11-2025.kaz.pdf",
-      "kazakh_pdf_sha256": "f07ca9246df5489d9c7d399de604491d38038a7853b71d1a9def06d6bc8265a2",
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/712/g25nn00309m.08-12-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "9c2617fb404a84db42078cbf2a1d19e530eb68c5c2dcca23e72c16787ce99805",
       "document_id": "G25NN00309M",
       "source_url": "https://adilet.zan.kz/rus/docs/G25NN00309M",
-      "pdf_url": "https://adilet.zan.kz/files/pdf/384/g25nn00309m.19-11-2025.rus.pdf",
-      "pdf_sha256": "eb867384e04bf82c85271d47d1aa5fa30175b872806302ec9661e865c5651f4d",
-      "pdf_bytes": 44190,
+      "pdf_url": "https://adilet.zan.kz/files/pdf/296/g25nn00309m.08-12-2026.rus.pdf",
+      "pdf_sha256": "770a306c971fce910e294c21c234274ae16d017631666b6a09dbe463bf8aaa29",
+      "pdf_bytes": 45288,
       "readings": [
         {
           "reader": "digit",
@@ -5235,11 +5235,11 @@
           "kind": "no-match"
         }
       ],
-      "sentence": "Понизить в 2026 году размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Костанайскому району с 4 процентов до 3 процентов к объекту налогообложения за отчетный налоговый период.",
+      "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Костанайскому району с 4 процентов до 3 процентов к объекту налогообложения за отчетный налоговый период.",
       "year": 2026,
-      "year_source": "tax-period",
+      "year_source": "in-force-date",
       "decision_ref": "Решение маслихата Костанайского района Костанайской области от 19 ноября 2025 года № 309",
-      "open_ended": false,
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -8523,6 +8523,55 @@
       "year_source": "in-force-date",
       "decision_ref": "Решение Успенского районного маслихата Павлодарской области от 18 сентября 2026 года № 255/56",
       "open_ended": true,
+      "in_force_from": "2027-01-01",
+      "outcome": "confirmed",
+      "rate": 0.03
+    },
+    {
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/136/g26se00022m.07-12-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "4a9511f94287951a73644715bb2afdd37aa174b6bd4ff2e32c0b6b14c7c1d0cb",
+      "document_id": "G26SE00022M",
+      "source_url": "https://adilet.zan.kz/rus/docs/G26SE00022M",
+      "pdf_url": "https://adilet.zan.kz/files/pdf/872/g26se00022m.07-12-2026.rus.pdf",
+      "pdf_sha256": "39af9f940e6b7a904c884135d12cff039b5417fdbdc3eb47aaaa431b8a743db6",
+      "pdf_bytes": 44220,
+      "readings": [
+        {
+          "reader": "digit",
+          "rate_percent": 3,
+          "detail": "на 3 (",
+          "kind": "read"
+        },
+        {
+          "reader": "word",
+          "rate_percent": 3,
+          "detail": "(три) процент",
+          "kind": "read"
+        },
+        {
+          "reader": "transition",
+          "rate_percent": 3,
+          "detail": "с 4 (четырех) процентов на 3 (",
+          "kind": "read"
+        },
+        {
+          "reader": "kazakh",
+          "rate_percent": 3,
+          "detail": "4 (төрт) пайыздан 3 (үш) пайыз",
+          "kind": "read"
+        },
+        {
+          "reader": "regime",
+          "rate_percent": null,
+          "detail": "governs the simplified declaration regime",
+          "kind": "no-match"
+        }
+      ],
+      "sentence": "Понизить в 2027 году размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по району имени Габита Мусрепова с 4 (четырех) процентов на 3 (три) процента к объекту налогообложения за отчетный налоговый период.",
+      "year": 2027,
+      "year_source": "tax-period",
+      "decision_ref": "Решение маслихата района имени Габита Мусрепова Северо-Казахстанской области от 7 декабря 2026 года № 2-2",
+      "open_ended": false,
       "in_force_from": "2027-01-01",
       "outcome": "confirmed",
       "rate": 0.03
