@@ -1890,5 +1890,16 @@
     "refused": false,
     "refusal_reason": null,
     "notes": ""
+  },
+  {
+    "document_id": "G26SE00022M",
+    "model": "claude-sonnet-5-5",
+    "verdict_date": "2026-12-19",
+    "rate": 0.03,
+    "year": 2027,
+    "quoted_span": "по району имени Габита Мусрепова с 4 (четырех) процентов на 3 (три) процента",
+    "refused": false,
+    "refusal_reason": null,
+    "notes": "For 2027 only ('в 2027 году'), in force from 2027-01-01. The Kazakh text has '4 (төрт) пайыздан 3 (үш) пайызға' and agrees."
   }
 ]
