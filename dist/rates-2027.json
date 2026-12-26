@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T05:41:31Z",
+  "generated_at": "2026-12-26T05:42:47Z",
   "kato_version": "NK RK 11-2025",
   "licence": "MIT",
   "not_tax_advice": "Not tax advice. This is a machine-readable copy of published legal facts, each row citing its primary source. It interprets nothing and does not say what you owe. Read the linked decision before relying on a rate.",
   "not_tax_advice_ru": "Не является налоговой консультацией. Это машиночитаемая копия сведений из опубликованных нормативных правовых актов; в каждой строке стоит ссылка на первоисточник. Здесь нет ни толкования норм, ни расчёта налога. Прежде чем полагаться на ставку, откройте само решение.",
   "verification": {
-    "rows": 307,
-    "machine_extracted": 307
+    "rows": 309,
+    "machine_extracted": 309
   },
   "years": {
     "2027": {
@@ -1312,6 +1312,17 @@
           "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G26PL25556M"
         },
         {
+          "kato": "556800000",
+          "name_ru": "Щербактинский район",
+          "name_kk": "Шарбақты ауданы",
+          "oblast_ru": "Павлодарская область",
+          "oblast_kk": "Павлодар облысы",
+          "rate": 0.03,
+          "decision_ref": "Решение Щербактинского районного маслихата Павлодарской области от 28 ноября 2025 года № 147/50",
+          "source_url": "https://adilet.zan.kz/rus/docs/G25PM14750M",
+          "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G25PM14750M"
+        },
+        {
           "kato": "591000000",
           "name_ru": "Петропавловск Г.А.",
           "name_kk": "Петропавл Қ.Ә.",
@@ -1431,6 +1442,17 @@
           "decision_ref": "Решение Толебийского районного маслихата Туркестанской области от 9 декабря 2025 года № 30/178-VIII",
           "source_url": "https://adilet.zan.kz/rus/docs/G25UM30178M",
           "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G25UM30178M"
+        },
+        {
+          "kato": "616000000",
+          "name_ru": "Тюлькубасский район",
+          "name_kk": "Түлкібас ауданы",
+          "oblast_ru": "Туркестанская область",
+          "oblast_kk": "Түркістан облысы",
+          "rate": 0.02,
+          "decision_ref": "Решение Тюлькубасского районного маслихата Туркестанской области от 27 ноября 2025 года № 38/1-08",
+          "source_url": "https://adilet.zan.kz/rus/docs/G25UN38108M",
+          "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G25UN38108M"
         },
         {
           "kato": "616400000",
@@ -1643,7 +1665,7 @@
         }
       ],
       "coverage": {
-        "districts": 148,
+        "districts": 150,
         "estimated_total": 200,
         "complete": false
       }
