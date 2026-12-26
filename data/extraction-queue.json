@@ -1540,56 +1540,6 @@
       "terminal": false
     },
     {
-      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/968/g26gd00027m.17-12-2026.kaz.pdf",
-      "kazakh_pdf_sha256": "ce69871b112bd8485102cfa5dc4776f4839a383527790e71fd725caa7fb54709",
-      "document_id": "G26GD00027M",
-      "source_url": "https://adilet.zan.kz/rus/docs/G26GD00027M",
-      "pdf_url": "https://adilet.zan.kz/files/pdf/040/g26gd00027m.17-12-2026.rus.pdf",
-      "pdf_sha256": "b39c98b9d3b624278b657abfa86128dec4f469220b6ad5f6c08479f0a58d645b",
-      "pdf_bytes": 44593,
-      "readings": [
-        {
-          "reader": "digit",
-          "rate_percent": 2,
-          "detail": "до 2%",
-          "kind": "read"
-        },
-        {
-          "reader": "word",
-          "rate_percent": null,
-          "detail": "no `(<слово>) процент` in the sentence",
-          "kind": "no-match"
-        },
-        {
-          "reader": "transition",
-          "rate_percent": null,
-          "detail": "no statutory base known for year None — the origin check cannot run",
-          "kind": "substantive"
-        },
-        {
-          "reader": "kazakh",
-          "rate_percent": 2,
-          "detail": "4% - дан 2%",
-          "kind": "read"
-        },
-        {
-          "reader": "regime",
-          "rate_percent": null,
-          "detail": "governs the simplified declaration regime",
-          "kind": "no-match"
-        }
-      ],
-      "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации по Жуалынскому району с 4% до 2% от доходов, полученных (подлежащих получению) за налоговый период.",
-      "year": null,
-      "year_source": null,
-      "decision_ref": "Решение Жуалынского районного маслихата от 17 декабря 2026 года № 2-7",
-      "open_ended": false,
-      "in_force_from": null,
-      "outcome": "conflict",
-      "reason": "transition objected: no statutory base known for year None — the origin check cannot run",
-      "terminal": false
-    },
-    {
       "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/768/g26ie59180m.20-04-2026.kaz.pdf",
       "kazakh_pdf_sha256": "40623bf0141373e595c19aab717819b30ea209ed7471df066db9f872ad07a739",
       "document_id": "G26IE59180M",
