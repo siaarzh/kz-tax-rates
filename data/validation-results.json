@@ -1208,7 +1208,24 @@
       "model_rate": 0.03,
       "parser_rate": 0.03,
       "reason": "model agrees with the parser: 0.03"
+    },
+    {
+      "document_id": "G26GD00027M",
+      "outcome": "agree",
+      "model_rate": 0.02,
+      "parser_rate": 0.02,
+      "reason": "model agrees with the parser: 0.02"
+    },
+    {
+      "document_id": "G26PM00032M",
+      "outcome": "refused",
+      "reason": "sets no rate: it only removes 'for 2026' from the title of 147/50"
+    },
+    {
+      "document_id": "G26UN02309M",
+      "outcome": "refused",
+      "reason": "sets no rate: it only replaces the Russian title of 38/1-08 with one that names no year"
     }
   ],
-  "parser_rates_fingerprint": "5d1cf400d439cf0a46cfedb6831ee36e47657a8949a1c21b6aa4d289a36ded72"
+  "parser_rates_fingerprint": "7094d8b36d6d4f80142c23ca1429bddf58c73eb7e96669d6a475292f4edca831"
 }

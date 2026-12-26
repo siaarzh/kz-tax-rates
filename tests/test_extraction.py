@@ -76,6 +76,7 @@ from extract_rates import (
     read_transition,
     read_word,
     read_year,
+    read_year_from_december_signing,
     read_year_from_in_force,
     read_year_from_retroactive_effect,
     states_an_end,
@@ -958,6 +959,64 @@ def test_the_real_baizak_decision_confirms_via_the_retroactive_effect_reader() -
     assert result["year_source"] == "retroactive-effect"
     assert result["outcome"] == CONFIRMED
     assert result["rate"] == 0.02
+
+
+# Жуалынский район, G26GD00027M: an amendment in force «со дня, следующего за
+# днем его подписания», signed 17 December 2026, naming no year anywhere.
+DECEMBER_SIGNING = _fixture("G26GD00027M.txt")
+DECEMBER_SIGNING_KAZ = _fixture("G26GD00027M.kaz.txt")
+
+
+def test_the_real_zhualy_amendment_confirms_via_the_december_signing_reader() -> None:
+    assert read_year(DECEMBER_SIGNING) is None
+    assert read_year_from_in_force(DECEMBER_SIGNING) is None
+    assert read_year_from_retroactive_effect(DECEMBER_SIGNING) is None
+    result = classify(DECEMBER_SIGNING, kazakh_text=DECEMBER_SIGNING_KAZ)
+    assert result["outcome"] == CONFIRMED
+    assert result["year"] == 2027
+    assert result["year_source"] == "december-signing"
+    assert result["open_ended"] is True
+    # The amended act is № 55-2 of November 2025; the row must cite the amendment.
+    assert "№ 2-7" in result["decision_ref"]
+
+
+def test_the_origin_check_runs_on_the_zhualy_amendment() -> None:
+    """The year is worth reading because it turns this check on; prove it is on."""
+    wrong_origin = DECEMBER_SIGNING.replace("с 4% до", "с 5% до")
+    assert wrong_origin != DECEMBER_SIGNING
+    result = classify(wrong_origin, kazakh_text=DECEMBER_SIGNING_KAZ)
+    assert result["outcome"] == CONFLICT
+    assert "not the 4% base for 2027" in result["reason"]
+
+
+def test_the_december_signing_reader_reads_december_only() -> None:
+    """Any other month lands inside a tax year, and which year is meant is unsaid."""
+    for month in ("ноября", "июля", "января"):
+        moved = DECEMBER_SIGNING.replace("от 17 декабря 2026", f"от 17 {month} 2026")
+        assert moved != DECEMBER_SIGNING
+        assert read_year_from_december_signing(moved) is None
+
+
+def test_the_december_signing_reader_reads_only_the_day_after_signing() -> None:
+    """In force «со дня подписания» (G25BL08542M) or on publication is another claim."""
+    real = "со дня, следующего за днем его подписания"
+    assert read_year_from_december_signing(DECEMBER_SIGNING) == 2027
+    for other in (
+        "со дня его подписания",
+        "со дня его принятия",
+        "со дня, следующего за днем его первого официального опубликования",
+    ):
+        changed = DECEMBER_SIGNING.replace(real, other)
+        assert changed != DECEMBER_SIGNING
+        assert read_year_from_december_signing(changed) is None
+
+
+def test_a_stated_year_wins_over_the_december_signing_reader() -> None:
+    stated = DECEMBER_SIGNING.replace("за налоговый период.", "за налоговый период в 2026 году.")
+    assert stated != DECEMBER_SIGNING
+    result = classify(stated, kazakh_text=DECEMBER_SIGNING_KAZ)
+    assert result["year"] == 2026
+    assert result["year_source"] == "tax-period"
 
 
 def test_a_year_with_no_known_statutory_base_is_refused() -> None:

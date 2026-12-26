@@ -1005,6 +1005,34 @@ def read_year_from_retroactive_effect(text: str) -> int | None:
     return int(date[:4]) if date and date.endswith("-01-01") else None
 
 
+# A FOURTH way: no date at all, only «вводится в действие со дня, следующего за
+# днем его подписания» (Жуалынский район, G26GD00027M, signed 17 December 2026).
+# Measured over 483 cached documents: the only decision whose own clause says it.
+# «со дня подписания» and «со дня принятия» are different claims and stay unread.
+DAY_AFTER_SIGNING_MARKER = re.compile(
+    r"настоящее\s+решение\s+вводит(?:ь)?ся\s+в\s+действие\s+"
+    r"со\s+дня,?\s+следующего\s+за\s+дн[её]м\s+его\s+подписания",
+    re.IGNORECASE,
+)
+
+
+def read_year_from_december_signing(text: str) -> int | None:
+    """The tax year, for a decision in force from the day after a December signing.
+
+    Article 726 puts a council's rate in force from 1 January of the year after
+    its adoption, so the year is the one after the date in the decision's own
+    citation. **December only:** signed in any other month, "the day after" lands
+    inside a tax year the statute does not let it govern, and which of the two
+    the council meant is not this reader's call.
+    """
+    if len(DAY_AFTER_SIGNING_MARKER.findall(text)) != 1:
+        return None
+    signed = re.search(r"от \d{1,2} (\w+) (\d{4}) года № \S+", read_decision_ref(text) or "")
+    if signed is None or MONTHS.get(signed.group(1).lower()) != "12":
+        return None
+    return int(signed.group(2)) + 1
+
+
 def classify(
     text: str,
     year_hint: int | None = None,
@@ -1032,6 +1060,9 @@ def classify(
     if year is None:
         year = read_year_from_retroactive_effect(text)
         year_source = "retroactive-effect" if year else None
+    if year is None:
+        year = read_year_from_december_signing(text)
+        year_source = "december-signing" if year else None
     if year is None and year_hint:
         year, year_source = year_hint, "caller-hint"
 
@@ -1079,7 +1110,7 @@ def classify(
         "decision_ref": read_decision_ref(text),
         # Only a year read from a start date can be open-ended; a stated tax
         # period is closed by definition.
-        "open_ended": year_source in ("in-force-date", "retroactive-effect")
+        "open_ended": year_source in ("in-force-date", "retroactive-effect", "december-signing")
         and not states_an_end(text)
         and not kept_after_repeal,
         "in_force_from": read_in_force(text),

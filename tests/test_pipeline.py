@@ -1346,6 +1346,9 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
 
     2026-12-26: other 0 -> 1 (G26GD00027M, an amendment that names no year, so
     the origin check cannot run).
+
+    2026-12-26, later: other 1 -> 0 (G26GD00027M, the year now read from its
+    December signing, confirmed and published).
     """
     counts = {group["category"]: group["count"] for group in grouped_refusals()}
     assert counts == {
@@ -1355,9 +1358,8 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
         "repealed": 4,
         "no-kazakh-text": 3,
         "unmapped-jurisdiction-type-not-stated": 2,
-        "other": 1,
     }
-    assert sum(counts.values()) == 174
+    assert sum(counts.values()) == 173
 
 
 def test_every_refused_document_is_counted_exactly_once() -> None:
@@ -1368,10 +1370,10 @@ def test_every_refused_document_is_counted_exactly_once() -> None:
 
 
 def test_absent_districts_are_exactly_the_ones_missing_from_the_real_csv() -> None:
-    """50 of 209 district-level КАТО codes have no published rate today."""
+    """49 of 209 district-level КАТО codes have no published rate today."""
     payload = build(list(csv.DictReader(RATES_CSV.open(encoding="utf-8", newline=""))))
     absent = absent_districts(payload)
-    assert len(absent) == 50
+    assert len(absent) == 49
     published = {row["kato"] for group in payload["years"].values() for row in group["rates"]}
     assert published.isdisjoint({district["kato"] for district in absent})
 
