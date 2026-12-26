@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T05:42:47Z",
+  "generated_at": "2026-12-26T10:16:31Z",
   "kato_version": "NK RK 11-2025",
   "licence": "MIT",
   "not_tax_advice": "Not tax advice. This is a machine-readable copy of published legal facts, each row citing its primary source. It interprets nothing and does not say what you owe. Read the linked decision before relying on a rate.",
   "not_tax_advice_ru": "Не является налоговой консультацией. Это машиночитаемая копия сведений из опубликованных нормативных правовых актов; в каждой строке стоит ссылка на первоисточник. Здесь нет ни толкования норм, ни расчёта налога. Прежде чем полагаться на ставку, откройте само решение.",
   "verification": {
-    "rows": 309,
-    "machine_extracted": 309
+    "rows": 310,
+    "machine_extracted": 310
   },
   "years": {
     "2026": {
@@ -2433,6 +2433,17 @@
           "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G25GC00462M"
         },
         {
+          "kato": "314200000",
+          "name_ru": "Жуалынский район",
+          "name_kk": "Жуалы ауданы",
+          "oblast_ru": "Жамбылская область",
+          "oblast_kk": "Жамбыл облысы",
+          "rate": 0.02,
+          "decision_ref": "Решение Жуалынского районного маслихата от 17 декабря 2026 года № 2-7",
+          "source_url": "https://adilet.zan.kz/rus/docs/G26GD00027M",
+          "kazakh_source_url": "https://adilet.zan.kz/kaz/docs/G26GD00027M"
+        },
+        {
           "kato": "314800000",
           "name_ru": "Кордайский район",
           "name_kk": "Қордай ауданы",
@@ -3424,7 +3435,7 @@
         }
       ],
       "coverage": {
-        "districts": 150,
+        "districts": 151,
         "estimated_total": 200,
         "complete": false
       }
