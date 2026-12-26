@@ -1343,6 +1343,9 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
 
     2026-12-12, later: other 1 -> 0 (G26NL00288M, readers now take a decimal
     comma, confirmed and published).
+
+    2026-12-26: other 0 -> 1 (G26GD00027M, an amendment that names no year, so
+    the origin check cannot run).
     """
     counts = {group["category"]: group["count"] for group in grouped_refusals()}
     assert counts == {
@@ -1352,8 +1355,9 @@ def test_the_real_refusal_counts_match_the_pipelines_own_output() -> None:
         "repealed": 4,
         "no-kazakh-text": 3,
         "unmapped-jurisdiction-type-not-stated": 2,
+        "other": 1,
     }
-    assert sum(counts.values()) == 173
+    assert sum(counts.values()) == 174
 
 
 def test_every_refused_document_is_counted_exactly_once() -> None:

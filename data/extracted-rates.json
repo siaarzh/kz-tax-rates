@@ -5833,13 +5833,13 @@
       "rate": 0.03
     },
     {
-      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/840/g25pm14750m.28-11-2025.kaz.pdf",
-      "kazakh_pdf_sha256": "c0df462fa6241636dd4b069fb58da605e012ef4698e3b956855854f0e52055f5",
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/448/g25pm14750m.08-12-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "6559c6af6fc7c1afc7ffc62fa258755fc832e28de4699e55e627dc5f4ea6332a",
       "document_id": "G25PM14750M",
       "source_url": "https://adilet.zan.kz/rus/docs/G25PM14750M",
-      "pdf_url": "https://adilet.zan.kz/files/pdf/168/g25pm14750m.28-11-2025.rus.pdf",
-      "pdf_sha256": "d208b840fba02d75a4237a93db0af587820c9af8c9334087bbe0f47b996579cb",
-      "pdf_bytes": 44555,
+      "pdf_url": "https://adilet.zan.kz/files/pdf/544/g25pm14750m.08-12-2026.rus.pdf",
+      "pdf_sha256": "1b8cca9b479d827574a6203e6731d08d048c7d89994641d16173c212b901337e",
+      "pdf_bytes": 45400,
       "readings": [
         {
           "reader": "digit",
@@ -5874,9 +5874,9 @@
       ],
       "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации в Щербактинском районе с 4 (четырех) процентов до 3 (трех) процентов к объекту налогообложения за отчетный налоговый период.",
       "year": 2026,
-      "year_source": "tax-period",
+      "year_source": "in-force-date",
       "decision_ref": "Решение Щербактинского районного маслихата Павлодарской области от 28 ноября 2025 года № 147/50",
-      "open_ended": false,
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.03
@@ -7352,13 +7352,13 @@
       "rate": 0.02
     },
     {
-      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/256/g25un38108m.27-11-2025.kaz.pdf",
-      "kazakh_pdf_sha256": "e8fc6ec909753309b7d68ca894c1351bb1502ca8c026609921b9f8e79b6d55c4",
+      "kazakh_pdf_url": "https://adilet.zan.kz/files/pdf/904/g25un38108m.07-12-2026.kaz.pdf",
+      "kazakh_pdf_sha256": "a227af40462b060a99f8df914458b5938e47b127a03f2471dcc036fe837e7467",
       "document_id": "G25UN38108M",
       "source_url": "https://adilet.zan.kz/rus/docs/G25UN38108M",
-      "pdf_url": "https://adilet.zan.kz/files/pdf/736/g25un38108m.27-11-2025.rus.pdf",
-      "pdf_sha256": "160522fabbda3ecdb98f2c3e052858fc9fb87740645029940729239c7b83d308",
-      "pdf_bytes": 45143,
+      "pdf_url": "https://adilet.zan.kz/files/pdf/104/g25un38108m.07-12-2026.rus.pdf",
+      "pdf_sha256": "3b92f2c2e5312f2e038fbaabd98dac0d8202205c012751c8eb5ba365f8928fb2",
+      "pdf_bytes": 45928,
       "readings": [
         {
           "reader": "digit",
@@ -7393,9 +7393,9 @@
       ],
       "sentence": "Понизить размер ставки корпоративного или индивидуального подоходного налога, за исключением налогов, удерживаемых у источника выплаты, при применении специального налогового режима на основе упрощенной декларации в Тюлькубасском районе с 4 (четырех) процентов на 2 (два) процента по доходам, полученным за налоговый период.",
       "year": 2026,
-      "year_source": "tax-period",
+      "year_source": "in-force-date",
       "decision_ref": "Решение Тюлькубасского районного маслихата Туркестанской области от 27 ноября 2025 года № 38/1-08",
-      "open_ended": false,
+      "open_ended": true,
       "in_force_from": "2026-01-01",
       "outcome": "confirmed",
       "rate": 0.02
