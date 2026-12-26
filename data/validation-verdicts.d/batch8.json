@@ -1,0 +1,35 @@
+[
+ {
+  "document_id": "G26GD00027M",
+  "model": "claude-sonnet-5-6",
+  "verdict_date": "2026-12-26",
+  "rate": 0.02,
+  "year": null,
+  "quoted_span": "по Жуалынскому району с 4% до 2% от доходов, полученных (подлежащих получению) за налоговый период",
+  "refused": false,
+  "refusal_reason": null,
+  "notes": "Amendment of 2026-12-17 № 2-7 to 55-2 of 2025-11-26: replaces point 1, which lowered the retail tax, with the simplified declaration. No year and no end date; in force the day after signing, with no retroactive clause. The Kazakh text has '4% - дан 2% - ға' under 'оңайлатылған декларация' and agrees."
+ },
+ {
+  "document_id": "G26PM00032M",
+  "model": "claude-sonnet-5-6",
+  "verdict_date": "2026-12-26",
+  "rate": null,
+  "year": null,
+  "quoted_span": "слова и цифры \"на 2026 год\" исключить",
+  "refused": true,
+  "refusal_reason": "sets no rate: it only removes 'for 2026' from the title of 147/50",
+  "notes": "Amendment of 2026-12-08 № 3/2. The Kazakh text removes '2026 жылға арналған' from the title and agrees."
+ },
+ {
+  "document_id": "G26UN02309M",
+  "model": "claude-sonnet-5-6",
+  "verdict_date": "2026-12-26",
+  "rate": null,
+  "year": null,
+  "quoted_span": "заголовок \"О понижении размера ставки налогов при применении специального налогового режима на основе упрощенной декларации в Тюлькубасском районе\"",
+  "refused": true,
+  "refusal_reason": "sets no rate: it only replaces the Russian title of 38/1-08 with one that names no year",
+  "notes": "Amendment of 2026-12-07 № 2/3-09. The Kazakh text says only the Russian title changes."
+ }
+]
