@@ -760,7 +760,11 @@ def test_the_page_states_no_image_it_does_not_have() -> None:
     assert "twitter:image" not in page
 
 
-def test_the_title_carries_the_years_the_payload_actually_holds() -> None:
+def test_the_title_carries_the_years_the_payload_actually_holds(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The head carries the build date too, which must not decide this test.
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "0")
     one = render_index(build([_for_year(2026)]))
     assert re.search(r"<title>[^<]*2026[^<]*</title>", one)
     assert "2027" not in one[: one.index("</head>")]
