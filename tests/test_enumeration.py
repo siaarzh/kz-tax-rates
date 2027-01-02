@@ -7,6 +7,7 @@ is sampled and read rather than described.
 
 from __future__ import annotations
 
+import datetime
 import json
 import urllib.error
 from email.message import Message
@@ -67,6 +68,36 @@ def test_an_empty_sweep_refuses_to_write(monkeypatch: pytest.MonkeyPatch, tmp_pa
     monkeypatch.setattr("sys.argv", ["enumerate_decisions.py"])
     assert enumerate_decisions.main() == 1
     assert not (tmp_path / "enumerated.json").exists()
+
+
+def test_the_default_sweep_still_covers_the_first_adoption_year(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class Later(datetime.date):
+        @classmethod
+        def today(cls) -> Later:
+            return cls(2030, 1, 2)
+
+    swept: list[int] = []
+
+    def record(years: list[int], bodies: list[str], failures: list[str]) -> dict[str, Any]:
+        swept.extend(years)
+        return {}
+
+    monkeypatch.setattr(enumerate_decisions, "date", Later)
+    monkeypatch.setattr(enumerate_decisions, "sweep", record)
+    monkeypatch.setattr("sys.argv", ["enumerate_decisions.py"])
+    enumerate_decisions.main()
+    assert swept == [2025, 2026, 2027, 2028, 2029, 2030]
+
+
+def test_every_extracted_decision_is_still_in_the_enumeration() -> None:
+    """map_districts.py refuses a row whose document the enumeration lost."""
+    data = REPO_ROOT / "data"
+    extracted = json.loads((data / "extracted-rates.json").read_text("utf-8"))["rows"]
+    listed = json.loads((data / "enumerated-decisions.json").read_text("utf-8"))["documents"]
+    assert extracted
+    assert {row["document_id"] for row in extracted} <= {entry["document_id"] for entry in listed}
 
 
 def test_the_listing_url_uses_facets_and_no_search_words() -> None:

@@ -42,10 +42,13 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from extract_rates import FETCH_BASE_URL, fetch
+from extract_rates import BASE_RATE_PERCENT, FETCH_BASE_URL, fetch
 from validate import REPO_ROOT
 
 ENUMERATED = REPO_ROOT / "data" / "enumerated-decisions.json"
+
+# The first rate year's decisions were adopted the year before.
+FIRST_ADOPTION_YEAR = min(BASE_RATE_PERCENT) - 1
 
 # Facet parameters, read off the search page's own links rather than guessed:
 #   dt=<year>-      Дата принятия
@@ -380,10 +383,10 @@ def stale_published(document_ids: list[str]) -> dict[str, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    # Adoption years, not rate years: next year's rates are adopted this year,
-    # and a typed pair would stop seeing decisions adopted after it.
-    this_year = date.today().year
-    parser.add_argument("--years", type=int, nargs="+", default=[this_year - 1, this_year])
+    # Adoption years, not rate years. Never drop an early one: its decisions stay
+    # in force, and map_districts.py reads their body and title from this file.
+    every_year = list(range(FIRST_ADOPTION_YEAR, date.today().year + 1))
+    parser.add_argument("--years", type=int, nargs="+", default=every_year)
     parser.add_argument("--bodies", nargs="+", default=sorted(BODIES))
     parser.add_argument(
         "--sample",
